@@ -49,9 +49,9 @@ flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
     };
   };
   
-  nixpkgs.hostPlatform = pkgs.lib.mkDefault "x86_64-linux";
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.npu.enable = true;
-  # hardware.cpu.intel.updateMicrocode = pkgs.lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
 };
 
