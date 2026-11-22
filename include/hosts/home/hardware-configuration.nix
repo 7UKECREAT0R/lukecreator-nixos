@@ -1,6 +1,6 @@
-{inputs, self, ...}: {
+{inputs, ...}: {
 
-flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
+flake.nixosModules.desktopHardware = {pkgs, ...}: {
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "ahci" "usbhid" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
@@ -49,7 +49,7 @@ flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
     };
   };
   
-  nixpkgs.hostPlatform = pkgs.lib.mkDefault "x86_64-linux";
+  nixpkgs.hostPlatform = inputs.nixpkgs.lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.npu.enable = true;
   hardware.cpu.intel.updateMicrocode = pkgs.lib.mkDefault config.hardware.enableRedistributableFirmware;
 
