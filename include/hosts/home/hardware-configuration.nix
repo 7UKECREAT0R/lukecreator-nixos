@@ -1,7 +1,8 @@
 {inputs, self, ...}: {
 
 flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
-
+  
+  # nvidia graphics setup
   imports = [
     self.nixosModules.desktopGpu
   ];
