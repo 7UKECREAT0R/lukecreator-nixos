@@ -1,6 +1,6 @@
 {inputs, self, ...}: {
 
-flake.nixosModules.desktopHardware = {pkgs, ...}: {
+flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "ahci" "usbhid" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
