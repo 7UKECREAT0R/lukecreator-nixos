@@ -5,8 +5,10 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
     self.nixosModules.homeDesktop # defined below in the same file
     self.nixosModules.homeNetwork
     self.nixosModules.desktopHardware
+    self.nixosModules.desktopGpu
     self.nixosModules.lukesPrograms
     self.nixosModules.lukesUsers
+    self.nixosModules.lukesServices
 
     ({pkgs, ...}: {
       nixpkgs.config.allowUnfree = true;

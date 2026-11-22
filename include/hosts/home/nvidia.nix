@@ -1,6 +1,6 @@
 {input, ...}: {
 
-flake.nixosModules.homeGpu = {pkgs, ...}: {
+flake.nixosModules.desktopGpu = {pkgs, ...}: {
   
   hardware = {
     graphics.enable = true;
