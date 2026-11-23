@@ -5,9 +5,26 @@
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = false; # conflicts with UWSM which we define in modules/hyprland.nix
-    configType = "lua";
   };
-  xdg.configFile."hypr/hyprland.lua".source = ./../dotfiles/hyprland.lua; # copy hyprland.lua to home
+
+  xdg.configFile."hypr/hyprland.lua".source = ./../hypr/hyprland.lua;
+  xdg.configFile."hypr/config".source = ./../hypr/config;
+
+  # this is technically how to do symlinking so I can edit the config live but it
+  # didn't seem to be working correctly
+  
+  # xdg.configFile."hypr/hyprland.lua" = {
+    # we can't symlink the whole directory because home-manager
+    # still writes a file, but we'll just include the root file
+  #   source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/hypr/hyprland.lua";
+  #   force = true;
+  # };
+  # xdg.configFile."hypr/config" = {
+  #   source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/hypr/config";
+  #   force = true;
+  #   recursive = true;
+  # };
+
 }
 
 
