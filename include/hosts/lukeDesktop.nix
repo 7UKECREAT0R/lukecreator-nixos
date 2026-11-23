@@ -8,7 +8,14 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
     self.nixosModules.lukesPrograms
     self.nixosModules.lukesUsers
     self.nixosModules.lukesServices
-
+    
+    inputs.home-manager.nixosModules.home-manager {
+      home-manager.useGlobalPkgs = true;
+      home-manager.useUserPackages = true;
+      home-manager.extraSpecialArgs = { inherit inputs; };
+      home-manager.users.luke = ./../../home-manager/lukeHome.nix;
+    }
+    
     ({pkgs, ...}: {
       nixpkgs.config.allowUnfree = true;
       nix.settings.experimental-features = ["nix-command" "flakes"];

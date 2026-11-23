@@ -27,12 +27,6 @@
     flake-parts.lib.mkFlake { inherit inputs; } (top@{ config, ... }: {
       imports = [
         (import-tree ./include)
-        home-manager.nixosModules.home-manager {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs; };
-          home-manager.users.luke = ./home-manager/lukeHome.nix;
-        }
       ];
     });
 }
