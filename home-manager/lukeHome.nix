@@ -9,9 +9,15 @@
   ];
   
   programs.home-manager.enable = true;
+
+  programs.bash = {
+    enable = true;
+    shellAliases = {
+      turkey = "echo What's up turkey?"
+    };
+  };
   
   # hyprland
-  programs.kitty.enable = true;               # required for default hyprland
   home.sessionVariables.NIXOS_OZONE_WL = "1"; # hint electron apps to use Wayland
   wayland.windowManager.hyprland = {
     enable = true;

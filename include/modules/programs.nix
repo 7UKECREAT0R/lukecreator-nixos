@@ -8,6 +8,14 @@ flake.nixosModules.lukesPrograms = { pkgs, ... }: {
     wget
     git
     fastfetch
+
+    # terminals
+    foot
+    kitty
+    
+    # wayland stuff
+    waybar
+    hyprpaper
   ];
 
 };

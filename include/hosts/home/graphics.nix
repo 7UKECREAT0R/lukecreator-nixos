@@ -3,6 +3,10 @@
 flake.nixosModules.desktopGraphics = {pkgs, ...}: {
   
   services.xserver.videoDrivers = ["nvidia"];
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true; # experimental
+  };
 
   hardware = {
     graphics.enable = true;
@@ -15,7 +19,6 @@ flake.nixosModules.desktopGraphics = {pkgs, ...}: {
   };
   
   # setup for hyprland
-  
   programs.hyprland = {
     enable = true;
     package = inputs.hyprland.packages."${pkgs.system}".hyprland;
