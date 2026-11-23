@@ -5,9 +5,12 @@ hl.config({
   input = {
     -- disable mouse acceleration
     accel_profile = "flat",
-    
     -- sensitivity [-1.0..1.0], with 0 being default
     sensitivity = -0.65,
+    -- implements scrolling with middle-mouse button
+    scroll_button = 274,
+    scroll_button_lock = false,
+    scroll_method = "on_button_down",
 
     -- addresses windows changing focus with mouse movement
     follow_mouse = 0

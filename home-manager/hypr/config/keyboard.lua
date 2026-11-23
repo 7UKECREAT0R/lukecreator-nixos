@@ -2,7 +2,8 @@ local vars = require("config/vars")
 
 hl.config({
   input = {
-    kb_layout = "us"
+    kb_layout = "us",
+    repeat_delay = 350,
   }
 })
 
