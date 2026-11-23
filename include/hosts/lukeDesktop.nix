@@ -11,6 +11,7 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
 
     ({pkgs, ...}: {
       nixpkgs.config.allowUnfree = true;
+      nix.settings.experimental-features = ["nix-command" "flakes"];
       system.stateVersion = "26.05"; # don't modify
     })
   ];
