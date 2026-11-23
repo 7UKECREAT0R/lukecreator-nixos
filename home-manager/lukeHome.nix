@@ -4,7 +4,7 @@
   home.username = "luke";
   home.homeDirectory = "/home/luke";
   
-  home.packages = with inputs.nixpkgs-unstable; [
+  home.packages = with pkgs; [
     cowsay # testin'
   ];
   
