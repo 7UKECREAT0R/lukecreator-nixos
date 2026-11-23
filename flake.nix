@@ -31,7 +31,7 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.extraSpecialArgs = { inherit inputs; };
-          home-manager.users.luke = ./include/hosts/home.nix;
+          home-manager.users.luke = ./home-manager/lukeHome.nix;
         }
       ];
     });
