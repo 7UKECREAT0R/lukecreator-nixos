@@ -1,25 +1,16 @@
+-- luke's hyprland configuration!!!
+-- split into modules, each module has a fallback (where necessary) in case it encounters an error.
 
--- This is an example Hyprland Lua config file.
--- Refer to the wiki for more information.
--- https://wiki.hypr.land/configuring/
-
--- Please note not all available settings / options are set here.
--- For a full list, see the wiki
-
--- You can (and should!!) split this configuration into multiple files
--- Create your files separately and then require them like this:
--- require("myColors")
+-- these variables are special
+local terminal = "kitty"
+local fileManager = "dolphin"
+local menu = "hyprlauncher"
 
 
 
-------------------
----- MONITORS ----
-------------------
-
--- See https://wiki.hypr.land/configuring/core/monitors/
-
+-- desktop module:
+--   stuff specific to my desktop that will never move
 local desktopStatus, desktopValue = pcall(require, "config/desktop")
-
 if not desktopStatus then
   print("Failed to load config/desktop: ", desktopValue)
   hl.monitor({
@@ -30,15 +21,12 @@ if not desktopStatus then
   })
 end
 
-
----------------------
----- MY PROGRAMS ----
----------------------
-
--- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+-- mouse module:
+--   sensitivity, acceleration, and overall mouse behavior
+local mouseStatus, mouseValue = pcall(require, "config/mouse")
+if not mouseStatus
+  print("Failed to load config/mouse: ", mouseValue)
+end
 
 
 -------------------
@@ -63,8 +51,6 @@ local menu        = "hyprlauncher"
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
 
 
 -----------------------
