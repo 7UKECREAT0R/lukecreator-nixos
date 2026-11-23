@@ -13,7 +13,7 @@
   # hyprland
   programs.kitty.enable = true;               # required for default hyprland
   home.sessionVariables.NIXOS_OZONE_WL = "1"; # hint electron apps to use Wayland
-  wayland.windowManager.hyperland = {
+  wayland.windowManager.hyprland = {
     enable = true;
     settings = {
       "$mod" = "SUPER";
