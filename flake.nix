@@ -1,7 +1,7 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     
     # flake-parts: standardizes nixos modules/configs and makes it really
     #   easy to combine lots of modular files together.
@@ -16,18 +16,25 @@
     #   in a reproducible, nix-y way.
     home-manager = {
       url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs-unstable"; # home-manager tests against nixos-unstable
+      inputs.nixpkgs.follows = "nixpkgs-stable"; # home-manager is currently tested against 26.11
     };
     
     # hyprland: compositor and tiling window manager
     hyprland.url = "github:hyprwm/Hyprland";
   };
   
-  outputs = inputs@{ flake-parts, import-tree, home-manager, ... }:
+  outputs = inputs@{
+    flake-parts,
+    import-tree,
+    home-manager,
+    # nixpkgs,
+    # nixpkgs-stable,
+    ...
+  }:
     flake-parts.lib.mkFlake { inherit inputs; } (top@{ config, ... }: {
       imports = [
         (import-tree ./include)
       ];
+      systems = [ "x86_64-linux" ];
     });
 }
-

@@ -7,14 +7,12 @@
 #    need to be configured with home-manager and
 #    is essential for system operation.
 
-flake.nixosModules.lukesPrograms = { pkgs, ... }: {
+flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
 
-  programs.firefox.enable = true;
-  
-  environment.systemPackages = with pkgs; [
-    wget
-    git
-    fastfetch
+  environment.systemPackages = [
+    pkgs.git
+    pkgs.fastfetch
+    pkgs-stable.wget
   ];
 
 };

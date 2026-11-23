@@ -11,6 +11,9 @@ flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
     self.nixosModules.desktopGraphics
   ];
 
+  # "systemd-boot" EFI boot loader
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "ahci" "usbhid" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
@@ -60,8 +63,6 @@ flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
   nixpkgs.hostPlatform = inputs.nixpkgs.lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.npu.enable = true;
   hardware.cpu.intel.updateMicrocode = pkgs.lib.mkDefault config.hardware.enableRedistributableFirmware;
-
-
 
 };
 
