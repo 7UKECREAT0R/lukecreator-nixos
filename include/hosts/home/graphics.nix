@@ -13,6 +13,9 @@ flake.nixosModules.desktopGraphics = {pkgs, ...}: {
     nvidia.modesetting.enable = true;
   };
   
+  # setup for hyprland
+  programs.hyprland.enable = true;
+  
 };
 
 }
