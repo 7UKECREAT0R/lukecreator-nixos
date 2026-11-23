@@ -1,10 +1,10 @@
-{config, inputs, ...}: {
+{config, inputs, pkgs, ...}: {
   
-  home.stateVersion = "26.11"; # don't modify
+  home.stateVersion = "26.05"; # don't modify
   home.username = "luke";
   home.homeDirectory = "/home/luke";
   
-  home.packages = with inputs.nixpkgs-unstable; [
+  home.packages = with pkgs; [
     cowsay # testin'
   ];
   
