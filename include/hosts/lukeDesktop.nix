@@ -2,7 +2,7 @@
 
 flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
   modules = [
-    self.nixosModules.homeDesktop # defined below in the same file
+    self.nixosModules.homeBase # defined below in the same file
     self.nixosModules.homeNetwork
     self.nixosModules.desktopHardware
     self.nixosModules.lukesPrograms
@@ -17,7 +17,7 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
   ];
 };
 
-flake.nixosModules.homeDesktop = {pkgs, ...}: {
+flake.nixosModules.homeBase = {pkgs, ...}: {
 
   # "systemd-boot" EFI boot loader
   boot.loader.systemd-boot.enable = true;

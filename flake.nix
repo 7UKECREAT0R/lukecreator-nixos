@@ -19,12 +19,15 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable"; # home-manager tests against nixos-unstable
     };
     
+    # hyprland: compositor and tiling window manager
+    hyprland.url = "github:hyprwm/Hyprland";
   };
-  outputs = inputs@{ flake-parts, ... }:
+  
+  outputs = inputs@{ flake-parts, import-tree, home-manager, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } (top@{ config, ... }: {
       imports = [
-        (inputs.import-tree ./include)
-        inputs.home-manager.flakeModules.home-manager
+        (import-tree ./include)
+        home-manager.flakeModules.home-manager
       ];
     });
 }
