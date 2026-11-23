@@ -8,7 +8,7 @@ flake.nixosModules.lukesUsers = { pkgs, ... }: {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
     packages = with pkgs; [
-      
+      # use home-manager user instead!
     ];
   };
 
