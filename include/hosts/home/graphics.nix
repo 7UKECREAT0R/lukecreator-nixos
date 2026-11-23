@@ -1,4 +1,4 @@
-{input, ...}: {
+{inputs, ...}: {
 
 flake.nixosModules.desktopGraphics = {pkgs, ...}: {
   
@@ -9,16 +9,18 @@ flake.nixosModules.desktopGraphics = {pkgs, ...}: {
     
     # use open source kernel modules (nvidia-open)
     nvidia.open = true;
-    nvidiaSettings = true;
 
     # recommended for wayland
     nvidia.modesetting.enable = true;
   };
   
   # setup for hyprland
-  programs.hyprland.enable = true;
-  programs.hyprland.package = inputs.hyprland.packages."${pkgs.system}".hyprland;
   
+  programs.hyprland = {
+    enable = true;
+    package = inputs.hyprland.packages."${pkgs.system}".hyprland;
+    withUWSM = true;
+  };
 };
 
 }

@@ -15,6 +15,7 @@
   home.sessionVariables.NIXOS_OZONE_WL = "1"; # hint electron apps to use Wayland
   wayland.windowManager.hyprland = {
     enable = true;
+    systemd.enable = false; # conflicts with UWSM which we define in graphics.nix
     settings = {
       "$mod" = "SUPER";
     };
