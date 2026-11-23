@@ -7,10 +7,10 @@ hl.config({
     accel_profile = "flat",
     
     -- sensitivity [-1.0..1.0], with 0 being default
-    sensitivity = -0.5,
+    sensitivity = -0.6,
 
     -- addresses windows changing focus with mouse movement
-    follow_mouse = 2
+    follow_mouse = 0
   }
 })
 
