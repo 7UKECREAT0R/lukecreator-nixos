@@ -7,7 +7,7 @@ hl.config({
     accel_profile = "flat",
     
     -- sensitivity [-1.0..1.0], with 0 being default
-    sensitivity = -0.3,
+    sensitivity = -0.5,
 
     -- addresses windows changing focus with mouse movement
     follow_mouse = 2
@@ -15,6 +15,6 @@ hl.config({
 })
 
 -- cursor visual size
-local cursorSize = 16
+local cursorSize = 12
 hl.env("XCURSOR_SIZE", tostring(cursorSize))
 hl.env("HYPRCURSOR_SIZE", tostring(cursorSize))
