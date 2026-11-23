@@ -7,7 +7,7 @@
     home-manager.url = "github:nix-community/home-manager";
   };
   outputs = inputs@{ flake-parts }:
-    flake-parts.lib.mkFlake { inherit inputs; }: (top@{ config, ... }: {
+    flake-parts.lib.mkFlake { inherit inputs; } (top@{ config, ... }: {
       imports = [
         (inputs.import-tree ./include)
         inputs.home-manager.flakeModules.home-manager
