@@ -8,7 +8,10 @@
   };
 
   xdg.configFile."hypr/hyprland.lua".source = ./../hypr/hyprland.lua;
-  xdg.configFile."hypr/config".source = ./../hypr/config;
+  xdg.configFile."hypr/config" = {
+    source = ./../hypr/config;
+    recursive = true;
+  };
 
   # this is technically how to do symlinking so I can edit the config live but it
   # didn't seem to be working correctly
