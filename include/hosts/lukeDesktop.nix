@@ -9,17 +9,20 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
     self.nixosModules.lukesUsers
     self.nixosModules.lukesServices
     
-    inputs.home-manager.nixosModules.home-manager {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      extraSpecialArgs = { inherit inputs; };
-      users.luke = ./../../home-manager/lukeHome.nix;
-    }
-    
+    # include the base home-manager module, configured below
+    inputs.home-manager.nixosModules.home-manager
+
     ({pkgs, ...}: {
       nixpkgs.config.allowUnfree = true;
       nix.settings.experimental-features = ["nix-command" "flakes"];
       system.stateVersion = "26.05"; # don't modify
+
+      home-manager = {
+        useGlobalPkgs = true;
+        useUserPackages = true;
+        extraSpecialArgs = { inherit inputs; };
+        users.luke = ./../../home-manager/lukeHome.nix;
+      };
     })
   ];
 };
