@@ -7,7 +7,9 @@ hl.monitor({
   scale = 1.0,
   position = "auto",
   reserved_area = 10,
-  cm = "hdr"
+  cm = "hdr",
+  bitdepth = 10,
+  sdr_max_luminance = 250
 })
 
 hl.monitor({

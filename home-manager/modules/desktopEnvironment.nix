@@ -33,10 +33,14 @@
   };
 
   # copy config files
-  xdg.configFile."hypr/hyprland.lua".source = ./../hypr/hyprland.lua;
+  xdg.configFile."hypr/hyprland.lua" = {
+    source = ./../hypr/hyprland.lua;
+    onChange = "hyprctl reload";
+  };
   xdg.configFile."hypr/config" = {
     source = ./../hypr/config;
     recursive = true;
+    onChange = "hyprctl reload";
   };
 
   # this is technically how to do symlinking so I can edit the config live but it
