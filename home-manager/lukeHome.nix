@@ -13,7 +13,7 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      turkey = "echo What's up turkey?"
+      turkey = "echo What's up turkey?";
     };
   };
   
