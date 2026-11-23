@@ -4,7 +4,7 @@ flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
   
   # nvidia graphics setup
   imports = [
-    self.nixosModules.desktopGpu
+    self.nixosModules.desktopGraphics
   ];
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "ahci" "usbhid" "usb_storage" "sd_mod" ];

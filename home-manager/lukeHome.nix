@@ -13,7 +13,6 @@
   # hyprland
   programs.kitty.enable = true;               # required for default hyprland
   home.sessionVariables.NIXOS_OZONE_WL = "1"; # hint electron apps to use Wayland
-  hardware.opengl.enable = true;              # enable OpenGL
   wayland.windowManager.hyperland = {
     enable = true;
     settings = {
