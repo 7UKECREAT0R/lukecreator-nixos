@@ -22,7 +22,7 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
         useGlobalPkgs = true;
         useUserPackages = true;
         extraSpecialArgs = { inherit inputs; };
-        backupFileExtension = "backup";
+        backupFileExtension = "hmbackup";
         users.luke = ./../../home-manager/lukeHome.nix;
       };
     })
