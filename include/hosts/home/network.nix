@@ -1,5 +1,9 @@
 {inputs, ...}: {
 
+# network.nix
+# -  sets up bond0 on my home network with
+#    static IP and OpenDNS nameservers
+
 flake.nixosModules.homeNetwork = {pkgs, ...}: {
 
   # static IP config (10.0.0.13)

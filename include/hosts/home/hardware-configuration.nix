@@ -1,9 +1,13 @@
 {inputs, self, ...}: {
 
+# hardware-configuration.nix
+# -  everything system-specific for my desktop PC at
+# -  home including network ports, drives, and chipset.
+
 flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
   
-  # nvidia graphics setup
   imports = [
+    # nvidia card setup
     self.nixosModules.desktopGraphics
   ];
 

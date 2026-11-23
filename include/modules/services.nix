@@ -1,5 +1,9 @@
 {inputs, ...}: {
 
+# services.nix
+# -  configures system services such as time, printing,
+#    audio, and locale.
+
 flake.nixosModules.lukesServices = { pkgs, ... }: {
 
   time = {

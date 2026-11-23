@@ -1,5 +1,12 @@
 {inputs, ...}: {
 
+# programs.nix
+# -  programs/packages available to all users.
+#    i am just one person so this doesn't matter
+#    a ton, but generally this is stuff that doesn't
+#    need to be configured with home-manager and
+#    is essential for system operation.
+
 flake.nixosModules.lukesPrograms = { pkgs, ... }: {
 
   programs.firefox.enable = true;
@@ -8,14 +15,6 @@ flake.nixosModules.lukesPrograms = { pkgs, ... }: {
     wget
     git
     fastfetch
-
-    # terminals
-    foot
-    kitty
-    
-    # wayland stuff
-    waybar
-    hyprpaper
   ];
 
 };

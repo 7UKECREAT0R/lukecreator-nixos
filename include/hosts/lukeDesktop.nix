@@ -5,6 +5,7 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
     self.nixosModules.homeBase # defined below in the same file
     self.nixosModules.homeNetwork
     self.nixosModules.desktopHardware
+    self.nixosModules.hyprlandEssentials
     self.nixosModules.lukesPrograms
     self.nixosModules.lukesUsers
     self.nixosModules.lukesServices
