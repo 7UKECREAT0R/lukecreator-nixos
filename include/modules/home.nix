@@ -5,7 +5,7 @@ flake.homeConfigurations.luke = {
   home.stateVersion = "26.11"; # don't modify
   home.username = "luke";
   home.homeDirectory = "/home/luke";
-  home.packages = with pkgs; [
+  home.packages = with inputs.nixpkgs-unstable; [
     cowsay # testin'
   ];
   
