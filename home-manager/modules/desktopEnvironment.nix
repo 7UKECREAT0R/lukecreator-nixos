@@ -1,12 +1,25 @@
 {config, inputs, pkgs, ...}: {
   
+  # desktopEnvironment.nix
+  # -  manages hyprland's home configuration and home-managed dependencies
+
   # hyprland
-  # home.sessionVariables.NIXOS_OZONE_WL = "1"; # hint electron apps to use Wayland. possibly enabled by default, only enable if having issues
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = false; # conflicts with UWSM which we define in modules/hyprland.nix
   };
+  
+  # kitty terminal emulator
+  prorams.kitty = {
+    enable = true;
+    # enableGitIntegration = true;
+    settings = {
+      confirm_os_window_close = 0;
+      enable_audio_bell = false;
+    };
+  };
 
+  # copy config files
   xdg.configFile."hypr/hyprland.lua".source = ./../hypr/hyprland.lua;
   xdg.configFile."hypr/config" = {
     source = ./../hypr/config;
