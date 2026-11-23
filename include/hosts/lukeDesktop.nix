@@ -10,10 +10,10 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
     self.nixosModules.lukesServices
     
     inputs.home-manager.nixosModules.home-manager {
-      home-manager.useGlobalPkgs = true;
-      home-manager.useUserPackages = true;
-      home-manager.extraSpecialArgs = { inherit inputs; };
-      home-manager.users.luke = ./../../home-manager/lukeHome.nix;
+      useGlobalPkgs = true;
+      useUserPackages = true;
+      extraSpecialArgs = { inherit inputs; };
+      users.luke = ./../../home-manager/lukeHome.nix;
     }
     
     ({pkgs, ...}: {
