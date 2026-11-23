@@ -1,5 +1,5 @@
 return {
-  terminal = "kitty"
-  fileManager = "dolphin"
-  menu = "hyprlauncher"
+  terminal = "kitty",
+  fileManager = "dolphin",
+  menu = "hyprlauncher",
 }
