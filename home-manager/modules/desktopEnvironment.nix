@@ -13,10 +13,23 @@
   programs.kitty = {
     enable = true;
     # enableGitIntegration = true;
+
+    font.name = "JetBrainsMono Nerd Font";
+    font.size = 12;
+    autoThemeFiles = {
+      dark = "Jellybeans";
+      light = "Kaolin_Light";
+      noPreference = "Jellybeans";
+    };
+
     settings = {
       confirm_os_window_close = 0;
       enable_audio_bell = false;
     };
+    keybindings = {
+      "ctrl+c" = "copy_or_interrupt";
+    };
+    
   };
 
   # copy config files

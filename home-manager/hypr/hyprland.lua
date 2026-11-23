@@ -11,17 +11,24 @@
 -- require("myColors")
 
 
+
 ------------------
 ---- MONITORS ----
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
-hl.monitor({
+
+local desktopStatus, desktopValue = pcall(require, "config/desktop")
+
+if not desktopStatus then
+  print("Failed to load config/desktop: ", desktopValue)
+  hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
     scale    = "auto",
-})
+  })
+end
 
 
 ---------------------
