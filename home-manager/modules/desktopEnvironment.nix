@@ -10,7 +10,7 @@
   };
   
   # kitty terminal emulator
-  prorams.kitty = {
+  programs.kitty = {
     enable = true;
     # enableGitIntegration = true;
     settings = {
