@@ -43,10 +43,9 @@ flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
       interfaces = [
         "enp130s0"   # 2.5 gig port
         "enp131s0"   # 5.0 gig port
-        "wlp132s0f0" # wifi
       ];
       driverOptions = {
-        mode = "802.3ad";            # IEEE 802.3ad dynamic link aggregation
+        mode = "active-backup";      # one active at a time
         miimon = "1000";             # checks link status every N milliseconds
         primary = "enp131s0";        # prefer 5.0 gig port
         primary_reselect = "better"; # swap to primary if primary is better

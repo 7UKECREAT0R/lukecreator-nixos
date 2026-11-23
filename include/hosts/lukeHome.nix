@@ -1,6 +1,4 @@
-{inputs, ...}: {
-
-flake.homeConfigurations.luke = {
+{config, inputs, ...}: {
   
   home.stateVersion = "26.11"; # don't modify
   home.username = "luke";
@@ -21,7 +19,6 @@ flake.homeConfigurations.luke = {
       "$mod" = "SUPER";
     };
   };
-};
 
 }
 
