@@ -8,13 +8,21 @@
 #    is essential for system operation.
 
 flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
-
+  
+  # fixes dolphin's "Open With..." menu on non-KDE desktop environments
+  environment.etc."xdg/menus/applications.menu".source =
+    "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+  
   environment.systemPackages = [
     pkgs.git
     pkgs.fastfetch
     pkgs-stable.wget
+    
+    # dolphin file manager
+    pkgs.kdePackages.qtsvg   # svg rendering support
+    pkgs.kdePackages.dolphin # actual dolphin
   ];
-
+  
 };
 
 }

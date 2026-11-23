@@ -23,7 +23,7 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
     inputs.home-manager.nixosModules.home-manager
 
     ({pkgs, pkgs-stable, ...}: {
-      home-manager = {    
+      home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;
         extraSpecialArgs = { inherit inputs; };
