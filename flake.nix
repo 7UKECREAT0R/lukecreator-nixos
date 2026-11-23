@@ -6,7 +6,7 @@
     import-tree.url = "github:vic/import-tree";
     home-manager.url = "github:nix-community/home-manager";
   };
-  outputs = inputs@{ flake-parts }:
+  outputs = inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } (top@{ config, ... }: {
       imports = [
         (inputs.import-tree ./include)
