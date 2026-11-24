@@ -55,7 +55,7 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = "rgba(ff3689ff)",
+            active_border   = "rgba(ff2181ee)",
             inactive_border = "rgba(2424248a)",
         },
 
