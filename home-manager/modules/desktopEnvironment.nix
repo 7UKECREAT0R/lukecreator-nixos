@@ -32,14 +32,14 @@
     
   };
 
-  # copy hyprland config files
-  xdg.configFile."hypr/hyprland.lua" = {
-    source = ./../hypr/hyprland.lua;
-  };
+  # copy hyprland config files...
+  xdg.configFile."hypr/hyprland.lua".source = ./../hypr/hyprland.lua;
   xdg.configFile."hypr/config" = {
     source = ./../hypr/config;
     recursive = true;
   };
+  # ...and dunst config file...
+  xdg.configFile."dunst/dunstrc".source = ./../dunst/dunstrc;
 
   # wlogout for invoking shudown/restart/lock
   programs.wlogout = {

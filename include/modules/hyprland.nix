@@ -32,7 +32,7 @@ flake.nixosModules.hyprlandEssentials = {pkgs, ...}: {
   };
 
   environment.systemPackages = with pkgs; [
-    # terminals
+    # terminal
     kitty
     
     # wayland stuff
@@ -45,6 +45,9 @@ flake.nixosModules.hyprlandEssentials = {pkgs, ...}: {
 
     # auth agent
     hyprpolkitagent
+
+    # notification daemon
+    dunst
   ];
 };
 

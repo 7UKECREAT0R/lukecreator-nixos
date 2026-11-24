@@ -13,6 +13,7 @@
   # really want to add systemwide packages/dependencies,
   # it's best to add that to ./../include/modules/programs.nix
   home.packages = with pkgs; [
+    libnotify
     discord
   ];
   

@@ -1,0 +1,7 @@
+[global]
+font = Monospace 16
+format = "<b>%a - %s</b>\n%b"
+origin = bottom-right
+padding = 12
+gap_size = 6
+width = (300, 500)
