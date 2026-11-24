@@ -1,7 +1,17 @@
 -- luke's hyprland configuration!!!
 -- split into modules, each module has a fallback (where necessary) in case it encounters an error.
-
 local vars = require("config/vars")
+
+
+-- list commands to run on hyprland start
+local execOnce = {
+  "systemctl --user start hyprpolkitagent"
+}
+hl.on("hyprland.start", function ()
+  for _, cmd in ipairs(execOnce) do
+    hl.exec_cmd(cmd)
+  end
+end)
 
 
 -- desktop module:

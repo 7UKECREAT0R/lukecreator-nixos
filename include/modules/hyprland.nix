@@ -42,6 +42,9 @@ flake.nixosModules.hyprlandEssentials = {pkgs, ...}: {
     
     # elegant shutdown
     hyprshutdown
+
+    # auth agent
+    hyprpolkitagent
   ];
 };
 

@@ -20,7 +20,10 @@ flake.nixosModules.lukesServices = { pkgs, ... }: {
      enable = true;
      pulse.enable = true;
   };
-      
+  
+  # polkit
+  security.polkit.enable = true;
+
 };
 
 }
