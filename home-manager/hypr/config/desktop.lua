@@ -22,3 +22,9 @@ hl.monitor({
   cm = "srgb"
 })
 
+hl.config({
+  quirks = {
+    prefer_hdr = 1
+  }
+})
+
