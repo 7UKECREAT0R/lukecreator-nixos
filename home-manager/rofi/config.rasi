@@ -1,0 +1,23 @@
+configuration {
+  modes: "window,drun,run";
+  font: "JetBrainsMono Nerd Font 14";
+  show-icons: true;
+  terminal: "kitty";
+  case-sensitive: false;
+  kb-primary-paste: "Control+V,Shift+Insert";
+  kb-secondary-paste: "Control+v,Insert";
+  kb-secondary-copy: "Control+c";
+  kb-screenshot: "Alt+S";
+  kb-ellipsize: "Alt+period";
+  display-drun: "run program";
+  timeout {
+      action: "kb-cancel";
+      delay:  0;
+  }
+  filebrowser {
+      directories-first: true;
+      sorting-method:    "name";
+  }
+}
+
+@theme "gruvbox-dark"

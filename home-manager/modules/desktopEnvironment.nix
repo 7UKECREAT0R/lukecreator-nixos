@@ -40,6 +40,11 @@
   };
   # ...and dunst config file...
   xdg.configFile."dunst/dunstrc".source = ./../dunst/dunstrc;
+  # ...and rofi everything...
+  xdg.configFile."rofi" = {
+    source = ./../rofi;
+    recursive = true;
+  };
 
   # wlogout for invoking shudown/restart/lock
   programs.wlogout = {
