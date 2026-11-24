@@ -15,8 +15,8 @@ hl.config({
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(vars.terminal))
-hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(vars.terminal))
+hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F4", hl.dsp.exec_cmd("wlogout"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(asUWSMService("firefox")))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
