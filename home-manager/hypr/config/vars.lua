@@ -1,5 +1,5 @@
 return {
   terminal = "kitty",
   fileManager = "dolphin",
-  menu = "rofi",
+  menu = "rofi -show drun",
 }
