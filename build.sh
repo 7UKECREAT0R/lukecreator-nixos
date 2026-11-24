@@ -22,16 +22,16 @@ if [[ $? == 0 ]] ; then
   sleep 1
 
   # show me what I changed
-  git diff --staged --minimal
+  git --no-pager diff --staged --minimal --text
 
   # prompt for a description of the changes
   read -r -p "Write commit message: " COMMITMSG
-  echo "Got commit message '${COMMITMSG:=unknown}'"
+  : "${COMMITMSG:=unknown}"
 
   # add flake.lock update
   git add -A
   git commit -m "${COMMITMSG}"
-  echo -e "${GREEN}All good!{$RC}"
+  echo -e "${GREEN}All good!${RC}"
 else
   echo -e "${RED}Build failed... NixOS woo!! (nothing was committed)${RC}"
 fi
