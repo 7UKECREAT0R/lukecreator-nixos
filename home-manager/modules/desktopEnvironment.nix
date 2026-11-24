@@ -69,6 +69,11 @@
     ];
   };
 
+  # rofi for launching applications
+  programs.rofi = {
+    enable = true;
+  };
+
 }
 
 
