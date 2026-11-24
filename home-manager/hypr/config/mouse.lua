@@ -14,6 +14,10 @@ hl.config({
 
     -- addresses windows changing focus with mouse movement
     follow_mouse = 0
+  },
+  cursor = {
+    enable_hyprcursor = true,
+    default_monitor = "DP-4",
   }
 })
 
