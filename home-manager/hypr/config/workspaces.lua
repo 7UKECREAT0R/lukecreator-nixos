@@ -3,9 +3,9 @@
 
 hl.window_rule({
   match = {
-    initial_class = "steam_app_*"
+    class = "^(steam_app_.*)$"
   },
-  monitor = "1",
   content = "game",
-  workspace = "3",
+  workspace = "3 silent",
+  fullscreen = true,
 })
