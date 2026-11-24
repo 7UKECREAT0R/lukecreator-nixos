@@ -1,8 +1,13 @@
--- configuration related specifically to luke's home desktop
+-- desktop.lua
+-- configuration related specifically to luke's home desktop, monitors,
+-- and workspaces setup for the specific monitor layout.
+
+local mainMonitor = "desc:Microstep MAG321UX OLED"
+local sideMonitor = "desc:PanaScope Pixio PX277P"
 
 -- monitors
 hl.monitor({
-  output = "desc:Microstep MAG321UX OLED",
+  output = mainMonitor,
   mode = "3840x2160@239.99",
   scale = 1.0,
   position = "1800x520",
@@ -13,7 +18,7 @@ hl.monitor({
 })
 
 hl.monitor({
-  output = "desc:PanaScope Pixio PX277P",
+  output = sideMonitor,
   mode = "2560x1440@144",
   scale = 0.8,
   transform = 3, -- rotate ccw three times
@@ -22,9 +27,75 @@ hl.monitor({
   cm = "srgb"
 })
 
+-- tells applications (such as hyprpaper) right off
+-- the bat that HDR is preferred
 hl.config({
   quirks = {
     prefer_hdr = 1
   }
 })
 
+-- configures workspaces and where windows go
+hl.workspace_rule({
+  workspace = "1",
+  default_name = "Primary",
+  monitor = mainMonitor,
+  layout = "dwindle",
+  persistent = true,
+})
+
+hl.workspace_rule({
+  workspace = "2",
+  default_name = "Side",
+  monitor = sideMonitor,
+  layout = "dwindle",
+  persistent = true,
+  gaps_out = 2,
+  gaps_in = 4,
+})
+
+hl.workspace_rule({
+  workspace = "3",
+  default_name = "Fullscreen",
+  monitor = mainMonitor,
+  layout = "monocle",
+  persistent = true,
+  no_border = true,
+  border_size = 0,
+  no_rounding = true,
+  no_shadow = true,
+  gaps_out = 0,
+  gaps_in = 0,
+})
+
+hl.workspace_rule({
+  workspace = "4",
+  default_name = "Master Layout",
+  monitor = mainMonitor,
+  layout = "master",
+})
+
+-- configure layouts and how they work
+hl.config({
+  dwindle = {
+    preserve_split = true,
+    smart_split = true,
+  },
+  scrolling = {
+    fullscreen_on_one_column = true,
+  },
+  master = {
+    orientation = "right",
+    new_status = "slave",
+  },
+})
+
+-- make steam apps always open on workspace 3, "Fullscreen"
+hl.window_rule({
+  match = {
+    class = "^(steam_app_.*)$"
+  },
+  content = "game",
+  workspace = "3",
+  fullscreen = true,
+})

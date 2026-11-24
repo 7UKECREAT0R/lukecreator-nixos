@@ -2,7 +2,6 @@
 -- split into modules, each module has a fallback (where necessary) in case it encounters an error.
 local vars = require("config/vars")
 
-
 -- list commands to run on hyprland start
 local execOnce = {
   "systemctl --user start hyprpolkitagent"
@@ -13,9 +12,9 @@ hl.on("hyprland.start", function ()
   end
 end)
 
-
 -- desktop module:
 --   stuff specific to my desktop that will never move
+--   and workspaces that bind to them.
 local desktopStatus, desktopValue = pcall(require, "config/desktop")
 if not desktopStatus then
   print("Failed to load config/desktop: ", desktopValue)
@@ -27,11 +26,9 @@ if not desktopStatus then
   })
 end
 
-
 -- mouse module:
 --   sensitivity, acceleration, and overall mouse behavior
 require("config/mouse")
-
 
 -- keyboard module:
 --   keybinds and layout
@@ -43,11 +40,6 @@ if not keyboardStatus then
   })
   hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(vars.terminal))
 end
-
-
--- workspaces module:
---   defines where windows go and why
-require("config/workspaces") 
 
 
 -----------------------
@@ -63,8 +55,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = "rgba(ff3689ff)",
+            inactive_border = "rgba(2424248a)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -131,48 +123,6 @@ hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "
 hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
-
--- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
--- "Smart gaps" / "No gaps when only"
--- uncomment all if you wish to use that.
--- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
--- hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
--- hl.window_rule({
---     name  = "no-gaps-wtv1",
---     match = { float = false, workspace = "w[tv1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
--- hl.window_rule({
---     name  = "no-gaps-f1",
---     match = { float = false, workspace = "f[1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
-
--- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
-hl.config({
-    dwindle = {
-        preserve_split = true, -- You probably want this
-    },
-})
-
--- See https://wiki.hypr.land/configuring/layouts/master-layout/ for more
-hl.config({
-    master = {
-        new_status = "master",
-    },
-})
-
--- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
-hl.config({
-    scrolling = {
-        fullscreen_on_one_column = true,
-
-        -- When moving focus away from a fullscreen window, Hyprland by default focuses the next monitor. To move the tape instead,
-        -- like niri, see https://wiki.hypr.land/configuring/layouts/scrolling-layout/#layout-handled-fullscreen
-    },
-})
 
 ----------------
 ----  MISC  ----
