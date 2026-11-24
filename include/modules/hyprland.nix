@@ -38,6 +38,10 @@ flake.nixosModules.hyprlandEssentials = {pkgs, ...}: {
     # wayland stuff
     waybar
     hyprpaper
+    wev
+    
+    # elegant shutdown
+    hyprshutdown
   ];
 };
 

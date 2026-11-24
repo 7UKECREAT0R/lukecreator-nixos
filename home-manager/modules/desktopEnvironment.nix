@@ -32,13 +32,41 @@
     
   };
 
-  # copy config files
+  # copy hyprland config files
   xdg.configFile."hypr/hyprland.lua" = {
     source = ./../hypr/hyprland.lua;
   };
   xdg.configFile."hypr/config" = {
     source = ./../hypr/config;
     recursive = true;
+  };
+
+  # wlogout for invoking shudown/restart/lock
+  programs.wlogout = {
+    enable = true;
+    layout = [
+      {
+        action = "hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0'";
+        keybind = "s";
+        label = "shutdown";
+        text = "Shutdown";
+        circular = true;
+      }
+      {
+        action = "hyprshutdown -t 'Restarting...' --post-cmd 'reboot'";
+        keybind = "r";
+        label = "reboot";
+        text = "Restart";
+        circular = true;
+      }
+      {
+        action = "hyprshutdown -t 'Closing windows and logging out...'";
+        keybind = "l";
+        label = "lock";
+        text = "Lock";
+        circular = true;
+      }
+    ];
   };
 
 }
