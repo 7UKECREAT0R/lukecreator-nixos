@@ -48,6 +48,9 @@ flake.nixosModules.hyprlandEssentials = {pkgs, ...}: {
 
     # notification daemon
     dunst
+
+    # clipboard utils
+    wl-clipboard
   ];
 };
 
