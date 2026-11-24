@@ -24,7 +24,12 @@
     # example showing how to use a stable version of a program:
     # package = pkgs-stable.bash
     shellAliases = {
+      # turkey command
       turkey = "echo Whats up turkey?";
+      
+      # convenience script for managing git and nixos-rebuild switch.
+      # can break if nix config is moved
+      build = "sudo /etc/nixos/build.sh";
     };
   };  
 }
