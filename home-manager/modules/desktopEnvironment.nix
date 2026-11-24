@@ -78,7 +78,9 @@
   programs.rofi = {
     enable = true;
   };
-
+  
+  # cliphist for clipboard management
+  services.cliphist.enable = true;
 }
 
 
