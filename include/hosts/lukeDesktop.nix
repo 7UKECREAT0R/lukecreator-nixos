@@ -15,6 +15,7 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
     self.nixosModules.desktopHardware
     self.nixosModules.hyprlandEssentials
     self.nixosModules.lukesPrograms
+    self.nixosModules.lukesGames
     self.nixosModules.lukesUsers
     self.nixosModules.lukesServices
     self.nixosModules.lukesFonts

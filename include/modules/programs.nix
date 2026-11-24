@@ -22,7 +22,7 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     pkgs.kdePackages.qtsvg   # svg rendering support
     pkgs.kdePackages.dolphin # actual dolphin
   ];
-  
+
 };
 
 }
