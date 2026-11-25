@@ -13,10 +13,8 @@ flake.nixosModules.lukesGames = { pkgs, pkgs-stable, ... }: {
     package = pkgs.steam.override {
       extraEnv = {
           # https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings
-          PROTON_LOG = 1;
           PROTON_ENABLE_NGX_UPDATER = 1;
           PROTON_ENABLE_WAYLAND = 1;
-          PROTON_ENABLE_HDR=1;
           DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE = "on";
           DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE = "on";
           DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE = "on";
