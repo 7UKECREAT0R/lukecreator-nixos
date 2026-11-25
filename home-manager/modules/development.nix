@@ -7,6 +7,15 @@ in
   # development.nix
   # -  home-managed development tooling
   
+  # jetbrains tools, mostly mutable but account
+  home.packages = with pkgs; [
+    jetbrains.idea
+    jetbrains.rider
+    jetbrains.webstorm
+    jetbrains.rust-rover
+  ];
+
+  # vscode configuration, aiming for it to be mostly immutable in the end
   programs.vscode = {
     enable = true;
     argvSettings = {
