@@ -19,6 +19,7 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
     self.nixosModules.lukesUsers
     self.nixosModules.lukesServices
     self.nixosModules.lukesFonts
+    self.nixosModules.ldSuperlist
     
     # include the base home-manager module and configure it with lukeHome
     inputs.home-manager.nixosModules.home-manager
