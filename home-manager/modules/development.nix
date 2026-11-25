@@ -13,6 +13,7 @@ in
       default = {
         enableExtensionUpdateCheck = false;
         enableUpdateCheck = false;
+        mutableUserSettings = true;
         extensions = with code-extensions.vscode-marketplace; [
           jnoortheen.nix-ide
           blockceptionltd.blockceptionvscodeminecraftbedrockdevelopmentextension
