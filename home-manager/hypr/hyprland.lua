@@ -48,9 +48,8 @@ end
 -- miscellaneous settings that don't really go anywhere
 hl.config({
   misc = {
-    middle_click_paste = false,
     mouse_move_enables_dpms = true,
-    key_press_enables_dpms = true,
+    key_press_enables_dpms = true
   }
 })
 
