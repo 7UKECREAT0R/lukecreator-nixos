@@ -1,5 +1,7 @@
+-- keyboard.lua
+-- shortcuts, bindings, and overall configuration of the keyboard.
+
 local vars = require("config/vars")
-local mainMod = "SUPER" -- use "Windows" key as main modifier
 
 local function asUWSMService(app)
   return "uwsm app -t service -- " .. app
@@ -25,35 +27,37 @@ hl.config({
 --     SUPER + [V]:  Clipboard History
 --     SUPER + [F4]: Shutdown Dialog
 -- 
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(vars.terminal))
-hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + F4", hl.dsp.exec_cmd("wlogout"))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(asUWSMService("firefox")))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(vars.menu))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
+hl.bind(vars.super .. " + T", hl.dsp.exec_cmd(vars.terminal))
+hl.bind(vars.super .. " + Q", hl.dsp.window.close())
+hl.bind(vars.super .. " + F4", hl.dsp.exec_cmd("wlogout"))
+hl.bind(vars.super .. " + B", hl.dsp.exec_cmd(asUWSMService("firefox")))
+hl.bind(vars.super .. " + E", hl.dsp.exec_cmd(vars.fileManager))
+hl.bind(vars.super .. " + R", hl.dsp.exec_cmd(vars.menu))
+hl.bind(vars.super .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
 
 -- scratchpad with SUPER + `
-hl.bind(mainMod .. " + code:49",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + code:49", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(vars.super .. " + code:49",         hl.dsp.workspace.toggle_special("magic"))
+hl.bind(vars.super .. " + SHIFT + code:49", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- moving focus with SUPER + (direction)
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+hl.bind(vars.super .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(vars.super .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(vars.super .. " + up",    hl.dsp.focus({ direction = "up" }))
+hl.bind(vars.super .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+-- moving window with SUPER + SHIFT + (direction)
+hl.bind(vars.super .. " + SHIFT + left",  hl.dsp.window.swap({ direction = "left" }))
+hl.bind(vars.super .. " + SHIFT + right", hl.dsp.window.swap({ direction = "right" }))
+hl.bind(vars.super .. " + SHIFT + up",    hl.dsp.window.swap({ direction = "up" }))
+hl.bind(vars.super .. " + SHIFT + down",  hl.dsp.window.swap({ direction = "down" }))
 
 -- switching active workspace with   SUPER +         (number)
 -- send window to workspace with     SUPER + SHIFT + (number)
 for i = 1, 10 do
     local key = i % 10 -- 0-9
-    hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    hl.bind(vars.super .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+    hl.bind(vars.super .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
-
--- move/resize windows with SUPER + LMB/RMB and dragging
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })

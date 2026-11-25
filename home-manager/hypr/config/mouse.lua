@@ -1,6 +1,8 @@
 -- mouse.lua
 -- configures mouse, cursor, and sensitivity.
 
+local vars = require("config/vars")
+
 hl.config({
   input = {
     -- disable mouse acceleration
@@ -25,3 +27,7 @@ hl.config({
 local cursorSize = 12
 hl.env("XCURSOR_SIZE", tostring(cursorSize))
 hl.env("HYPRCURSOR_SIZE", tostring(cursorSize))
+
+-- move/resize windows with SUPER + LMB/RMB and dragging
+hl.bind(vars.super .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(vars.super .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
