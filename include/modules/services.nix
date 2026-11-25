@@ -23,7 +23,17 @@ flake.nixosModules.lukesServices = { pkgs, ... }: {
   
   # polkit
   security.polkit.enable = true;
-
+  
+  # keyring
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services = {
+    ly.enableGnomeKeyring = true;
+    login.enableGnomeKeyring = true;
+  };
+  environment.systemPackages = with pkgs; [
+    gcr_4    # gnome keyring system prompter
+    seahorse # allows managing secrets
+  ];
 };
 
 }

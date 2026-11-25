@@ -6,7 +6,7 @@
 #    done in home-manager's config:
 #             /etc/nixos/home-manager/lukeHome.nix
 
-flake.nixosModules.hyprlandEssentials = {pkgs, ...}: {
+flake.nixosModules.hyprlandEssentials = { pkgs, ... }: {
   
   hardware = {
     # recommended for wayland
