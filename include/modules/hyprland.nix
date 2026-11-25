@@ -37,14 +37,12 @@ flake.nixosModules.hyprlandEssentials = {pkgs, ...}: {
     
     # wayland stuff
     waybar
-    hyprpaper
     wev
-    
-    # elegant shutdown
-    hyprshutdown
 
-    # auth agent
-    hyprpolkitagent
+    # hypr ecosystem    
+    hyprshutdown    # gracefully shuts down everything and runs a command
+    hyprpaper       # wallpaper manager
+    hyprpolkitagent # polkit agent
 
     # notification daemon
     dunst

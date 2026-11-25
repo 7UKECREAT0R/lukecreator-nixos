@@ -9,11 +9,29 @@
     systemd.enable = false; # conflicts with UWSM which we define in modules/hyprland.nix
   };
   
+  # hypridle for disabling screens after inactivity
+  services.hypridle = {
+    enable = true;
+    settings = {
+      # called when the system un-suspends. i don't have anything
+      # that would cause suspension, but it's here just in case
+      general.after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
+      listener = [
+        {
+          # time in seconds to timeout
+          timeout = 180;
+          # commands to run when the listener times out and is resumed
+          on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
+          on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
+        }
+      ];
+    };
+  };
+  
   # kitty terminal emulator
   programs.kitty = {
     enable = true;
     # enableGitIntegration = true;
-
     font.name = "JetBrainsMono Nerd Font";
     font.size = 12;
     autoThemeFiles = {
@@ -21,7 +39,6 @@
       light = "Kaolin_Light";
       noPreference = "Jellybeans";
     };
-
     settings = {
       confirm_os_window_close = 0;
       enable_audio_bell = false;
@@ -29,7 +46,6 @@
     keybindings = {
       "ctrl+c" = "copy_or_interrupt";
     };
-    
   };
 
   # copy hyprland config files...

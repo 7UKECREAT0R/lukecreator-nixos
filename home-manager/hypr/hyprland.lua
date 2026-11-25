@@ -2,6 +2,7 @@
 -- split into modules, each module has a fallback (where necessary) in case it encounters an error.
 local vars = require("config/vars")
 
+
 -- list commands to run on hyprland start
 local execOnce = {
   "systemctl --user start hyprpolkitagent"
@@ -26,9 +27,11 @@ if not desktopStatus then
   })
 end
 
+
 -- mouse module:
 --   sensitivity, acceleration, and overall mouse behavior
 require("config/mouse")
+
 
 -- keyboard module:
 --   keybinds and layout
@@ -41,6 +44,15 @@ if not keyboardStatus then
   hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(vars.terminal))
 end
 
+
+-- miscellaneous settings that don't really go anywhere
+hl.config({
+  misc = {
+    middle_click_paste = false,
+    mouse_move_enables_dpms = true,
+    key_press_enables_dpms = true,
+  }
+})
 
 -----------------------
 ---- LOOK AND FEEL ----
