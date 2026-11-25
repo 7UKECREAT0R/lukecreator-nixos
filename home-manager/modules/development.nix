@@ -9,11 +9,19 @@ in
   
   programs.vscode = {
     enable = true;
+    argvSettings = {
+      # workaround because vscode doesn't recognize hyprland
+      # as a known desktop environment. using gnome keyring.
+      password-store = "gnome-libsecret";
+    };
     profiles = {
       default = {
         enableExtensionUpdateCheck = false;
         enableUpdateCheck = false;
         mutableUserSettings = true;
+
+        # you can grab IDs directly from the VSCode Marketplace, sick as hell:
+        # -  https://marketplace.visualstudio.com/VSCode
         extensions = with code-extensions.vscode-marketplace; [
           jnoortheen.nix-ide
           blockceptionltd.blockceptionvscodeminecraftbedrockdevelopmentextension
