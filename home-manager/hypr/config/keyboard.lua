@@ -71,6 +71,7 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 -- global bind passthrough for special bound keys
 -- use `hyprctl clients` to view open windows and their classes
-hl.bind("code:193", hl.dsp.pass({ window = "class:^(discord)$" })) -- F15 (FN + PrScr, screenshare in Discord)
-hl.bind("code:194", hl.dsp.pass({ window = "class:^(discord)$" })) -- F16 (FN + N,     deafen in Discord)
-hl.bind("code:195", hl.dsp.pass({ window = "class:^(discord)$" })) -- F17 (FN + M,     mute in Discord)
+-- use `hyprctl globalshortcuts` to view anything actively bound with xdg-portal
+hl.bind("code:193", hl.dsp.global("discord:discord-toggle-go-live-streaming")) -- F15 (FN + PrScr, screenshare in Discord)
+hl.bind("code:194", hl.dsp.global("discord:discord-toggle-deafen"))            -- F16 (FN + N,     deafen in Discord)
+hl.bind("code:195", hl.dsp.global("discord:discord-toggle-mute"))              -- F17 (FN + M,     mute in Discord)
