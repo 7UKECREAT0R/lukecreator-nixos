@@ -79,7 +79,8 @@ hl.workspace_rule({
 hl.config({
   dwindle = {
     preserve_split = true,
-    smart_split = true,
+    smart_split = false,
+    use_active_for_splits = true,
   },
   scrolling = {
     fullscreen_on_one_column = true,
