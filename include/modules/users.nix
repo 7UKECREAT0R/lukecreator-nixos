@@ -6,12 +6,11 @@
 
 flake.nixosModules.lukesUsers = { pkgs, ... }: {
   
-  # services.getty.autologinUser = "luke";
-  
-  # Don't forget to set a password with ‘passwd’.
+  # Don't forget to set a password with 'passwd'.
   # me :)
   users.users.luke = {
     isNormalUser = true;
+    uid = 1000;
     extraGroups = [ "wheel" ];
     packages = with pkgs; [
       # use home-manager user instead!

@@ -18,6 +18,7 @@ flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
+  services.fstrim.enable = true;
 
   fileSystems = {
     "/" = {
@@ -34,15 +35,25 @@ flake.nixosModules.desktopHardware = {pkgs, config, ...}: {
     "/ssd" = {
       device = "/dev/disk/by-label/big-chunker";
       fsType = "ext4";
+      options = [
+        "nofail"
+      ];
     };
 
-    # "/hdd" = {
-    #   device = "/dev/disk/by-label/TODO";
-    #   fsType = "ntfs";
-    # };
+    "/hdd" = {
+      device = "/dev/disk/by-label/HDD_6TB";
+      fsType = "ntfs3";
+      options = [
+        "uid=1000"  # user with UID 1000 is allowed to access this drive.
+                    # set inside 'include/modules/users.nix' explicitly.
+        "nofail"
+      ];
+    };
   };
 
-  swapDevices = [ ];
+  swapDevices = [
+    { device = "/dev/disk/by-label/swap"; }
+  ];
   
   # configures networking bond so both ethernet plugs work the same
   networking.bonds = {
