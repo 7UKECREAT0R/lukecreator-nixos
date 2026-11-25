@@ -99,3 +99,10 @@ hl.window_rule({
   workspace = "3",
   fullscreen = true,
 })
+-- make discord always open on workspace 2, "Side"
+hl.window_rule({
+  match = {
+    class = "^(discord)$"
+  },
+  workspace = "2",
+})
