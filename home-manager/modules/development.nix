@@ -13,6 +13,8 @@ in
       # workaround because vscode doesn't recognize hyprland
       # as a known desktop environment. using gnome keyring.
       password-store = "gnome-libsecret";
+      enable-crash-reporter = true;
+      crash-reporter-id = "4aa3bec5-e39e-422f-bc6d-804a61425537";
     };
     profiles = {
       default = {
