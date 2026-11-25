@@ -15,7 +15,7 @@ hl.config({
     scroll_method = "on_button_down",
 
     -- addresses windows changing focus with mouse movement
-    follow_mouse = 0
+    follow_mouse = 2,
   },
   cursor = {
     enable_hyprcursor = true,

@@ -27,6 +27,23 @@
       ];
     };
   };
+  # hyprlock for handling keyring
+  programs.hyprlock = {
+    enable = true;
+    settings = {
+      animations = {
+        enabled = true;
+        fade_in = {
+          duration = 300;
+          bezier = "easeOutQuint";
+        };
+        fade_out = {
+          duration = 300;
+          bezier = "easeOutQuint";
+        };
+      };
+    };
+  };
   
   # kitty terminal emulator
   programs.kitty = {
