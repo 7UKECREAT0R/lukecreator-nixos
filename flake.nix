@@ -22,12 +22,17 @@
     # hyprland: compositor and tiling window manager.
     hyprland.url = "github:hyprwm/Hyprland";
     
+    # nix-vscode-extensions: allows fetching VSCode extensions from marketplace
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   
   outputs = inputs@{
     flake-parts,
     import-tree,
-    home-manager,
+    home-manager, # this line's staged for removal, I think it'll be fine
     ...
   }:
     flake-parts.lib.mkFlake { inherit inputs; } (top@{ config, ... }: {
