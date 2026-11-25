@@ -17,7 +17,7 @@ hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1} 
 -- springies
 -- https://spring-visualizer.vercel.app/
 hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
-hl.curve("responsive",     { type = "spring", mass = 1, stiffness = 500,      damping = 30 })
+hl.curve("responsive",     { type = "spring", mass = 1, stiffness = 410,      damping = 25 })
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 7.0,  bezier = "easeOutQuint" })
