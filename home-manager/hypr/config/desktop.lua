@@ -98,7 +98,7 @@ hl.window_rule({
   },
   content = "game",
   workspace = "3",
-  suppress_event = "fullscreen maximize",
+  -- suppress_event = "fullscreen maximize",
 })
 -- make discord always open on workspace 2, "Side"
 hl.window_rule({
