@@ -8,6 +8,18 @@
     enable = true;
     systemd.enable = false; # conflicts with UWSM which we define in modules/hyprland.nix
   };
+
+  # xdg portal config
+  xdg.portal = {
+    enable = true;
+    extraPortals = with pkgs; [
+      kdePackages.xdg-desktop-portal-kde
+    ];
+    config.hyprland = {
+      default = [ "hyprland" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+    };
+  };
   
   # hypridle for disabling screens after inactivity
   services.hypridle = {
@@ -31,17 +43,6 @@
   programs.hyprlock = {
     enable = true;
     settings = {
-      animations = {
-        enabled = true;
-        fade_in = {
-          duration = 300;
-          bezier = "easeOutQuint";
-        };
-        fade_out = {
-          duration = 300;
-          bezier = "easeOutQuint";
-        };
-      };
     };
   };
   
