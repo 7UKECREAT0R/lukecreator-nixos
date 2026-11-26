@@ -94,11 +94,11 @@ hl.config({
 -- make steam apps always open on workspace 3, "Fullscreen"
 hl.window_rule({
   match = {
-    class = "^(steam_app_.*)$"
+    class = "^(gamescope|steam_app_.*)$"
   },
   content = "game",
   workspace = "3",
-  -- suppress_event = "fullscreen maximize",
+  suppress_event = "fullscreen maximize",
 })
 -- make discord always open on workspace 2, "Side"
 hl.window_rule({
