@@ -11,7 +11,7 @@ hl.monitor({
   mode = "3840x2160@239.99",
   scale = 1,
   position = "1800x520",
-  reserved_area = 4,
+  reserved_area = 0,
   cm = "hdr",
   bitdepth = 10,
   sdr_max_luminance = 300
