@@ -96,7 +96,7 @@ hl.config({
 -- make steam apps always open on workspace 3, "Fullscreen"
 hl.window_rule({
   match = {
-    class = "^(steam_app_.*)$"
+    class = "^(.*Factorio|sbox|steam_app_.*)$"
   },
   content = "game",
   workspace = "3",
