@@ -21,6 +21,15 @@
     };
   };
   
+  # mouse cursor
+  home.pointerCursor = {
+    gtk.enable = true;
+    x11.enable = true;
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Ice";
+    size = 24;
+  };
+  
   # hypridle for disabling screens after inactivity
   services.hypridle = {
     enable = true;
@@ -115,6 +124,7 @@
   
   # cliphist for clipboard management
   services.cliphist.enable = true;
+
 }
 
 
