@@ -34,10 +34,9 @@ flake.nixosModules.lukesGames = { pkgs, pkgs-stable, ... }: {
       "-W 3840"             # gamescope virtual width
       "-H 2160"             # gamescope virtual height 
       "-r 240"              # refresh rate
-      #"-b"                  # borderless window
-      #"--hdr-enabled"       # hdr enable
-      #"--force-grab-cursor" # apparently helps with steam overlay
-      #"-e"                  # steam integration
+      "-f"                  # fullscreen window
+      # "--hdr-enabled"       # hdr enable
+      # "--force-grab-cursor" # apparently helps with steam overlay
     ];
     enableWsi = true;
     capSysNice = false;

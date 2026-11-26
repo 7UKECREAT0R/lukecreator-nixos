@@ -60,12 +60,14 @@ hl.workspace_rule({
   monitor = mainMonitor,
   layout = "monocle",
   persistent = true,
-  no_border = true,
+  decorate = false,
   border_size = 0,
+  no_border = true,
   no_rounding = true,
   no_shadow = true,
   gaps_out = 0,
   gaps_in = 0,
+  float_gaps = 0
 })
 
 hl.workspace_rule({
@@ -94,12 +96,21 @@ hl.config({
 -- make steam apps always open on workspace 3, "Fullscreen"
 hl.window_rule({
   match = {
-    class = "^(gamescope|steam_app_.*)$"
+    class = "^(steam_app_.*)$"
   },
   content = "game",
   workspace = "3",
   suppress_event = "fullscreen maximize",
 })
+hl.window_rule({
+  match = {
+    class = "^(gamescope)$"
+  },
+  content = "game",
+  workspace = "3",
+  fullscreen = true,
+})
+
 -- make discord always open on workspace 2, "Side"
 hl.window_rule({
   match = {
