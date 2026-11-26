@@ -9,7 +9,7 @@ local sideMonitor = "desc:PanaScope Pixio PX277P"
 hl.monitor({
   output = mainMonitor,
   mode = "3840x2160@239.99",
-  scale = 1.0,
+  scale = 1,
   position = "1800x520",
   reserved_area = 4,
   cm = "hdr",
@@ -98,7 +98,7 @@ hl.window_rule({
   },
   content = "game",
   workspace = "3",
-  fullscreen = true,
+  suppress_event = "fullscreen maximize",
 })
 -- make discord always open on workspace 2, "Side"
 hl.window_rule({
