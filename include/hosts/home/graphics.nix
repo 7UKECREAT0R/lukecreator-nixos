@@ -11,7 +11,10 @@ flake.nixosModules.desktopGraphics = {pkgs, ...}: {
     graphics.enable = true;
     
     # use open source kernel modules (nvidia-open)
-    nvidia.open = true;
+    nvidia = {
+      open = true;
+      branch = "latest";
+    };
   };
   
 };
