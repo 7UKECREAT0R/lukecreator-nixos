@@ -51,6 +51,6 @@ hl.bind("Print", function()
 
   print("RUNNING SCREENSHOT COMMAND: " .. cmd)
 
-  hl.dsp.exec_cmd(cmd)
-  hl.dsp.exec_cmd("notify-send -u low -t 3000 -e -a 'grim' 'screenshot taken' 'saved to " .. file .. "'")
+  hl.exec_cmd(cmd)
+  hl.exec_cmd("notify-send -u low -t 3000 -e -a 'grim' 'screenshot taken' 'saved to " .. file .. "'")
 end)
