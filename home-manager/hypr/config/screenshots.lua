@@ -38,15 +38,19 @@ end
 -- screenshot bindings
 hl.bind("Print", function()
   file = getScreenshotFile()
+  local cmd = ""
 
   -- try and get active monitor
   local window = hl.get_active_window()
   if window ~= nil and window.monitor ~= nil then
     local monitor = window.monitor.name
-    hl.dsp.exec_cmd("grim -o " .. monitor .. " -t png " .. file .. " - | wl-copy")
+    cmd = "grim -o " .. monitor .. " -t png '" .. file .. "'"
   else
-    hl.dsp.exec_cmd("grim -t png " .. file .. " - | wl-copy")
+    cmd = "grim -t png '" .. file .. "'"
   end
 
+  print("RUNNING SCREENSHOT COMMAND: " .. cmd)
+
+  hl.dsp.exec_cmd(cmd)
   hl.dsp.exec_cmd("notify-send -u low -t 3000 -e -a 'grim' 'screenshot taken' 'saved to " .. file .. "'")
 end)
