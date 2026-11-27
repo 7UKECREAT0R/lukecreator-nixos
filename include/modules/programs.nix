@@ -28,7 +28,21 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     pkgs-stable.grim
     pkgs-stable.slurp
   ];
-
+  
+  # system-wide nano configuration in accordance
+  # with the style used across this nix codebase
+  programs.nano = {
+    enable = true;
+    syntaxHighlight = true;
+    nanorc = ''
+      set smarthome
+      set smooth
+      set softwrap
+      set autoindent
+      set tabsize 2
+      set tabstospaces
+    '';
+  };
 };
 
 }
