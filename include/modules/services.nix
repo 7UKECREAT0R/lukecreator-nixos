@@ -6,6 +6,12 @@
 
 flake.nixosModules.lukesServices = { pkgs, ... }: {
 
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
   time = {
     timeZone = "America/New_York";
     hardwareClockInLocalTime = true; # matches how Windows works so dual-booting doesn't mess up the clock each time

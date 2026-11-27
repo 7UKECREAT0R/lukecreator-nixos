@@ -12,7 +12,7 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
   # fixes dolphin's "Open With..." menu on non-KDE desktop environments
   environment.etc."xdg/menus/applications.menu".source =
     "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
-  
+
   environment.systemPackages = [
     pkgs.git
     pkgs.fastfetch
@@ -36,8 +36,6 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     syntaxHighlight = true;
     nanorc = ''
       set smarthome
-      set smooth
-      set softwrap
       set autoindent
       set tabsize 2
       set tabstospaces
