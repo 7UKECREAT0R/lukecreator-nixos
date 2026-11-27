@@ -33,6 +33,10 @@ flake.nixosModules.lukesServices = { pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     seahorse # allows managing secrets
   ];
+
+  # use `powerprofilesctl` to change power modes
+  services.power-profiles-daemon.enable = true;
+  
 };
 
 }
