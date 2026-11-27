@@ -2,6 +2,11 @@
 -- split into modules, each module has a fallback (where necessary) in case it encounters an error.
 local vars = require("config/vars")
 
+hl.config({
+  debug = {
+    disable_logs = false
+  }
+})
 
 -- list commands to run on hyprland start
 local execOnce = {

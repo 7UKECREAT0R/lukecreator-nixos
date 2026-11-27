@@ -44,7 +44,7 @@ hl.bind("Print", function()
   local window = hl.get_active_window()
   if window ~= nil and window.monitor ~= nil then
     local monitor = window.monitor.name
-    cmd = "grim -o " .. monitor .. " -t png '" .. file .. "'"
+    cmd = "grim -o '" .. monitor .. "' -t png '" .. file .. "'"
   else
     cmd = "grim -t png '" .. file .. "'"
   end
