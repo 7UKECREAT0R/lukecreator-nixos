@@ -21,6 +21,21 @@
       ];
     };
   };
+
+  # mpv video player
+  programs.mpv = {
+    enable = true;
+    config = {
+      force-window = true;
+      ytdl-format = "bestvideo+bestaudio";
+      hwdec = "auto";
+    };
+  };
+
+  # imv image viewer
+  programs.imv = {
+    enable = true;
+  };
 }
 
 
