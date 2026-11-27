@@ -9,16 +9,12 @@
     (inputs.import-tree ./modules)
   ];
   
-  # packages for the 'luke' user specifically. if you
-  # really want to add systemwide packages/dependencies,
+  # packages for the 'luke' user specifically. if you want to add
+  # systemwide packages/dependencies (e.g., stuff that hyprland shortcuts can use),
   # it's best to add that to ./../include/modules/programs.nix
   home.packages = with pkgs; [
     libnotify
     discord
-    
-    # screenshot tools
-    grim
-    slurp
   ];
   
   programs.home-manager.enable = true;

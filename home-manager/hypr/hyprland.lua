@@ -4,7 +4,8 @@ local vars = require("config/vars")
 
 hl.config({
   debug = {
-    disable_logs = false
+    -- shows print()s in `hyprctl rollinglog -f`
+    -- disable_logs = false
   }
 })
 

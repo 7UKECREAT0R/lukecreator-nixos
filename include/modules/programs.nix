@@ -21,6 +21,10 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     # dolphin file manager
     pkgs.kdePackages.qtsvg   # svg rendering support
     pkgs.kdePackages.dolphin # actual dolphin
+
+    # screenshot tools
+    pkgs-stable.grim
+    pkgs-stable.slurp
   ];
 
 };
