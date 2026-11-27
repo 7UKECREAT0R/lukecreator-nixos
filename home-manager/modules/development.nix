@@ -1,4 +1,4 @@
-{config, inputs, pkgs, ...}:
+{config, inputs, pkgs, pkgs-stable, ...}:
 let
   # so I don't have to use the overlay
   code-extensions = inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system};
@@ -7,12 +7,12 @@ in
   # development.nix
   # -  home-managed development tooling
   
-  # jetbrains tools, mostly mutable but account
+  # jetbrains tools, mostly mutable but account-based sync makes it fine enough
   home.packages = with pkgs; [
-    jetbrains.idea
-    jetbrains.rider
-    jetbrains.webstorm
-    jetbrains.rust-rover
+    intellij-idea
+    rider
+    webstorm
+    rust-rover
   ];
 
   # vscode configuration, aiming for it to be mostly immutable in the end
