@@ -3,6 +3,9 @@
 
 local vars = require("config/vars")
 
+-- include screenshots configuration
+require("config/screenshots")
+
 local function asUWSMService(app)
   return "uwsm app -t service -- " .. app
 end

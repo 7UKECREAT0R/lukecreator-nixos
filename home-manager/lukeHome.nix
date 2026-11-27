@@ -15,6 +15,10 @@
   home.packages = with pkgs; [
     libnotify
     discord
+    
+    # screenshot tools
+    grim
+    slurp
   ];
   
   programs.home-manager.enable = true;

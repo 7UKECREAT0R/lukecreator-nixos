@@ -9,5 +9,8 @@ return {
   menu = "rofi -show drun",
 
   -- what the 'SUPER' key is bound to
-  super = "SUPER"
+  super = "SUPER",
+
+  -- where the screenshots folder is located
+  screenshots_dir = "/hdd/media/screenshots"
 }
