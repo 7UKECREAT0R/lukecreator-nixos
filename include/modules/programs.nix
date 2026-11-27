@@ -17,10 +17,12 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     pkgs.git
     pkgs.fastfetch
     pkgs-stable.wget
+    pkgs-stable.ffmpeg
     
     # dolphin file manager
-    pkgs.kdePackages.qtsvg   # svg rendering support
-    pkgs.kdePackages.dolphin # actual dolphin
+    pkgs.kdePackages.qtsvg        # svg rendering support
+    pkgs.kdePackages.ffmpegthumbs # video thumbnails
+    pkgs.kdePackages.dolphin      # actual dolphin
 
     # screenshot tools
     pkgs-stable.grim
