@@ -11,8 +11,8 @@ hl.config({
 
 -- list commands to run on hyprland start
 local execOnce = {
-  "systemctl --user start hyprpolkitagent"
-  "hyprctl setcursor Bibata-Modern-Ice 22"
+  "systemctl --user start hyprpolkitagent",
+  "hyprctl setcursor Bibata-Modern-Ice 22",
 }
 hl.on("hyprland.start", function ()
   for _, cmd in ipairs(execOnce) do
