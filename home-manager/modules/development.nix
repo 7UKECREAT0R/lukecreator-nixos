@@ -13,6 +13,10 @@ in
     rider
     webstorm
     rust-rover
+
+    # unity hub. unity installations can't be immutable and it's fine to get LTS hotfixes.
+    # see notes: https://huantian.dev/blog/unity3d-rider-nixos/
+    unityhub
   ];
 
   # vscode configuration, aiming for it to be mostly immutable in the end
