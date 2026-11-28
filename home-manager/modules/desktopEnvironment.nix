@@ -27,8 +27,10 @@
     gtk.enable = true;
     x11.enable = true;
     package = pkgs.bibata-cursors;
+
+    # borked: change in ../modules/hypr/hyprland.lua as it overrides
     name = "Bibata-Modern-Ice";
-    size = 24;
+    size = 22;
   };
   
   # hypridle for disabling screens after inactivity
