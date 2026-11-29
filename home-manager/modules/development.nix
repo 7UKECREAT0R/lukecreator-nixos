@@ -8,16 +8,16 @@ in
   # -  home-managed development tooling
   
   # jetbrains tools, mostly mutable but account-based sync makes it fine enough
-  home.packages = with pkgs; [
-    intellij-idea
-    rider
-    webstorm
-    rust-rover
+  home.packages = [
+    pkgs.intellij-idea
+    pkgs.rider
+    pkgs.webstorm
+    pkgs.rust-rover
 
     # unity hub. unity installations can't be immutable and it's fine to get LTS hotfixes.
     # see notes: https://huantian.dev/blog/unity3d-rider-nixos/
-    unityhub
-    plasticscm-client-complete
+    pkgs-stable.unityhub
+    # pkgs-stable.plasticscm-client-complete
   ];
 
   # vscode configuration, aiming for it to be mostly immutable in the end
