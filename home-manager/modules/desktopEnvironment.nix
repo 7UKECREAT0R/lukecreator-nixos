@@ -80,6 +80,7 @@
 
   # copy hyprland config files...
   xdg.configFile."hypr/hyprland.lua".source = ./../hypr/hyprland.lua;
+  xdg.configFile."hypr/hyprpaper.conf".source = ./../hypr/hyprpaper.conf;
   xdg.configFile."hypr/config" = {
     source = ./../hypr/config;
     recursive = true;

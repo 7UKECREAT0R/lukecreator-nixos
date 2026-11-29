@@ -13,6 +13,7 @@ hl.config({
 local execOnce = {
   "systemctl --user start hyprpolkitagent",
   "hyprctl setcursor Bibata-Modern-Ice 22",
+  "hyprpaper"
 }
 hl.on("hyprland.start", function ()
   for _, cmd in ipairs(execOnce) do
@@ -122,8 +123,10 @@ hl.config({
 
 hl.config({
   misc = {
-    force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
-    disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
+    force_default_wallpaper = 0,
+    disable_hyprland_logo = true,
+    disable_splash_rendering = true,
+    background_color = "0x000000",
   },
   xwayland = {
     force_zero_scaling = true
