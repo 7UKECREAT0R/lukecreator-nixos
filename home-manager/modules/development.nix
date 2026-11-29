@@ -40,6 +40,7 @@ in
         # -  https://marketplace.visualstudio.com/VSCode
         extensions = with code-extensions.vscode-marketplace; [
           jnoortheen.nix-ide
+          isudox.vscode-jetbrains-keybindings
           blockceptionltd.blockceptionvscodeminecraftbedrockdevelopmentextension
         ];
       };
