@@ -6,8 +6,26 @@ local vars = require("config/vars")
 -- include screenshots configuration
 require("config/screenshots")
 
+-- wraps a command in a uwsm service call, use if having timing issues with hyprshutdown
 local function asUWSMService(app)
   return "uwsm app -t service -- " .. app
+end
+
+-- bind a custom shortcut, but only for a specific window class.
+-- the bind will passthrough for non-matching classes.
+-- - `bind`: the key combination to bind, e.g. "CTRL + ALT + T"
+-- - `windowClass`: the window class to match, e.g. "firefox"
+-- - `mods`: the modifier keys to send to the window, e.g. "CTRL + SHIFT"
+-- - `key`: the key to send to the window, e.g. "Tab"
+local function createWindowCustomShortcut(bind, windowClass, mods, key)
+  hl.bind(bind, function()
+    local window = hl.get_active_window()
+    if window and window.class == windowClass then
+      hl.dispatch(hl.dsp.send_shortcut({ mods = mods, key = key }))
+    else
+      return { ok = false }
+    end
+  end, { auto_consuming = true })
 end
 
 hl.config({
@@ -82,3 +100,7 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 hl.bind("code:193", hl.dsp.global("discord:discord-toggle-go-live-streaming")) -- F15 (FN + PrScr, screenshare in Discord)
 hl.bind("code:194", hl.dsp.global("discord:discord-toggle-deafen"))            -- F16 (FN + N,     deafen in Discord)
 hl.bind("code:195", hl.dsp.global("discord:discord-toggle-mute"))              -- F17 (FN + M,     mute in Discord)
+
+-- firefox tab switching with ALT + up/down
+createWindowCustomShortcut("ALT + up",   "firefox", "CTRL + SHIFT", "Tab")
+createWindowCustomShortcut("ALT + down", "firefox", "CTRL",         "Tab")
