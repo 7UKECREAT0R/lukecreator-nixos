@@ -20,4 +20,4 @@ configuration {
   }
 }
 
-@theme "gruvbox-dark"
+@theme "android-notification"
