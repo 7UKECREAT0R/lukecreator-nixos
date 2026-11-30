@@ -1,4 +1,4 @@
-{config, inputs, pkgs, pkgs-stable, ...}:
+{config, inputs, pkgs, pkgs-stable, pkgs-plastic, ...}:
 let
   # so I don't have to use the overlay
   code-extensions = inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system};
@@ -17,7 +17,11 @@ in
     # unity hub. unity installations can't be immutable and it's fine to get LTS hotfixes.
     # see notes: https://huantian.dev/blog/unity3d-rider-nixos/
     pkgs.unityhub
-    pkgs-stable.plasticscm-client-complete
+
+    # pinned plastic scm client, because any version using glibc 2.44+ is completely broken.
+    # this version uses glibc 2.42 so I'm pinning it until the issue is fixed upstream.
+    # https://discussions.unity.com/t/uvcs-on-linux-fails-to-find-any-workspace-files-when-used-on-a-system-with-glibc-2-44-arch-linux/1732563
+    pkgs-plastic.plasticscm-client-complete
   ];
 
   # vscode configuration, aiming for it to be mostly immutable in the end

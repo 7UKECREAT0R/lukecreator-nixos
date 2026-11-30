@@ -2,6 +2,11 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+
+    # pinned plastic scm client, because any version using glibc 2.44+ is completely broken.
+    # this version uses glibc 2.42 so I'm pinning it until the issue is fixed upstream.
+    # https://discussions.unity.com/t/uvcs-on-linux-fails-to-find-any-workspace-files-when-used-on-a-system-with-glibc-2-44-arch-linux/1732563
+    nixpkgs-plastic.url = "github:nixos/nixpkgs/0dc498bfe49baeb18b0f9891e800b53bb2603193";
     
     # flake-parts: standardizes nixos modules/configs and makes it really
     #              easy to combine lots of modular files together.

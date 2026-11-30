@@ -8,6 +8,10 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
       inherit system;
       config.allowUnfree = true;
     };
+    pkgs-plastic = import inputs.nixpkgs-plastic {
+      inherit system;
+      config.allowUnfree = true;
+    };
   };
   modules = [
     self.nixosModules.homeBase # defined below in the same file
@@ -24,13 +28,14 @@ flake.nixosConfigurations.luke = inputs.nixpkgs.lib.nixosSystem {
     # include the base home-manager module and configure it with lukeHome
     inputs.home-manager.nixosModules.home-manager
 
-    ({pkgs, pkgs-stable, ...}: {
+    ({pkgs, pkgs-stable, pkgs-plastic, ...}: {
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;
         extraSpecialArgs = {
           inherit inputs;
           inherit pkgs-stable;
+          inherit pkgs-plastic;
         };
         backupFileExtension = "hmbackup";
         users.luke = ./../../home-manager/lukeHome.nix;
