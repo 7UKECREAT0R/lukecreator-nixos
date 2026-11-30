@@ -29,10 +29,7 @@
       
       # convenience script for managing git and nixos-rebuild switch.
       # can break if nix config is moved
-      build = "sudo /etc/nixos/build.sh";
+      build = "/etc/nixos/build.sh";
     };
   };  
 }
-
-
-

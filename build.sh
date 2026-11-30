@@ -14,7 +14,7 @@ cd $root
 git add -A
 
 # try rebuilding
-nixos-rebuild switch --flake .
+sudo nixos-rebuild switch --flake .
 
 # success?
 if [[ $? == 0 ]] ; then
