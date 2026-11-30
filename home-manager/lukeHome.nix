@@ -16,6 +16,7 @@
     pkgs.libnotify
     pkgs.discord
     pkgs.cowsay
+    pkgs.kew
   ];
   
   programs.home-manager.enable = true;
