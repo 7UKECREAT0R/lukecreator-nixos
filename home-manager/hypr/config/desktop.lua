@@ -2,12 +2,15 @@
 -- configuration related specifically to luke's home desktop, monitors,
 -- and workspaces setup for the specific monitor layout.
 
-local mainMonitor = "desc:Microstep MAG321UX OLED"
-local sideMonitor = "desc:PanaScope Pixio PX277P"
+local mainMonitor = "Microstep MAG321UX OLED"
+local sideMonitor = "PanaScope Pixio PX277P"
+
+local mainMonitorSearchTerm = "desc:" .. mainMonitor
+local sideMonitorSearchTerm = "desc:" .. sideMonitor
 
 -- monitors
 hl.monitor({
-  output = mainMonitor,
+  output = mainMonitorSearchTerm,
   mode = "3840x2160@239.99",
   scale = 1,
   position = "0x0",
@@ -18,7 +21,7 @@ hl.monitor({
 })
 
 hl.monitor({
-  output = sideMonitor,
+  output = sideMonitorSearchTerm,
   mode = "2560x1440@144",
   scale = 1,
   transform = 3, -- rotate cw three times
@@ -30,6 +33,7 @@ hl.monitor({
 -- workaround using xrandr to hint proton on which monitor
 -- is the primary monitor.
 local function setPrimaryMonitor(portName)
+  print("Setting xrandr primary monitor to: " .. portName)
   hl.exec_cmd("xrandr --output '" .. portName .. "' --primary")
 end
 local function getMainMonitor()
@@ -45,12 +49,16 @@ local function setPrimaryMonitorToMain()
   local mainMonitor = getMainMonitor()
   if mainMonitor ~= nil then
     setPrimaryMonitor(mainMonitor.name)
+  else
+    print("Failed to find main monitor.")
   end
 end
 
 hl.on("monitor.added", function (monitor)
   if monitor.description == mainMonitor then
-    setPrimaryMonitor(mainMonitor.name)
+    setPrimaryMonitor(monitor.name)
+  else
+    print("Monitor added: " .. monitor.description .. " (not main monitor so not registering as primary)")
   end
 end)
 hl.on("hyprland.start", setPrimaryMonitorToMain)
@@ -68,7 +76,7 @@ hl.config({
 hl.workspace_rule({
   workspace = "1",
   default_name = "Primary",
-  monitor = mainMonitor,
+  monitor = mainMonitorSearchTerm,
   layout = "dwindle",
   persistent = true,
 })
@@ -76,7 +84,7 @@ hl.workspace_rule({
 hl.workspace_rule({
   workspace = "2",
   default_name = "Side",
-  monitor = sideMonitor,
+  monitor = sideMonitorSearchTerm,
   layout = "dwindle",
   persistent = true,
   gaps_out = 2,
@@ -86,7 +94,7 @@ hl.workspace_rule({
 hl.workspace_rule({
   workspace = "3",
   default_name = "Fullscreen",
-  monitor = mainMonitor,
+  monitor = mainMonitorSearchTerm,
   layout = "monocle",
   persistent = true,
   decorate = false,
@@ -102,7 +110,7 @@ hl.workspace_rule({
 hl.workspace_rule({
   workspace = "4",
   default_name = "Master Layout",
-  monitor = mainMonitor,
+  monitor = mainMonitorSearchTerm,
   layout = "master",
 })
 
