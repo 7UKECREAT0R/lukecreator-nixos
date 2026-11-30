@@ -123,6 +123,13 @@ hl.workspace_rule({
   layout = "master",
 })
 
+hl.workspace_rule({
+  workspace = "special:magic",
+  default_name = "Special",
+  monitor = mainMonitorSearchTerm,
+  layout = "master",
+})
+
 -- configure layouts and how they work
 hl.config({
   dwindle = {

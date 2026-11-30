@@ -20,4 +20,4 @@ configuration {
   }
 }
 
-@theme "android-notification"
+@theme "android_notification"
