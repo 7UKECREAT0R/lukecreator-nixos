@@ -30,12 +30,20 @@ hl.monitor({
   cm = "srgb"
 })
 
--- workaround using xrandr to hint proton on which monitor
--- is the primary monitor.
+
+-- workaround using xrandr to hint proton on which monitor is the primary monitor.
+
+-- sets primary monitor to the given `portName`.
 local function setPrimaryMonitor(portName)
-  print("Setting xrandr primary monitor to: " .. portName)
-  hl.exec_cmd("xrandr --output '" .. portName .. "' --primary")
+  -- we need to wait a few seconds for the monitor to be fully initialized before we can set it
+  -- as primary, otherwise xrandr will just ignore the command. assuming this is because it doesn't
+  -- know about the monitor yet.
+  hl.timer(function()
+    print("Setting xrandr primary monitor to: " .. portName)
+    hl.exec_cmd("xrandr --output " .. portName .. " --primary")
+  end, { type = "oneshot", timeout = 3000 })
 end
+-- gets the main monitor object from the list of monitors, or nil if it can't be found.
 local function getMainMonitor()
   local monitors = hl.get_monitors()
   for _, monitor in ipairs(monitors) do
@@ -45,6 +53,7 @@ local function getMainMonitor()
   end
   return nil
 end
+-- sets the primary monitor to the main monitor if it can be found, otherwise does nothing and prints an error message.
 local function setPrimaryMonitorToMain()
   local mainMonitor = getMainMonitor()
   if mainMonitor ~= nil then
