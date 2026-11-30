@@ -15,6 +15,7 @@
   home.packages = [
     pkgs.libnotify
     pkgs.discord
+    pkgs.cowsay
   ];
   
   programs.home-manager.enable = true;
@@ -26,6 +27,9 @@
     shellAliases = {
       # turkey command
       turkey = "echo Whats up turkey?";
+
+      # 67 command
+      "67" = "cowsay -p \"SiX seVEn!!!\"";
       
       # convenience script for managing git and nixos-rebuild switch.
       # can break if nix config is moved
