@@ -27,8 +27,8 @@
     shellAliases = {
       # turkey command
       turkey = "echo Whats up turkey?";
-
-      # 67 command
+      
+      # 67 command (by vivienne)
       "67" = "cowsay -p \"SiX seVEn!!!\"";
       
       # convenience script for managing git and nixos-rebuild switch.
