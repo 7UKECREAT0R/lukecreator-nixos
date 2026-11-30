@@ -49,6 +49,9 @@ flake.nixosModules.hyprlandEssentials = { pkgs, ... }: {
 
     # clipboard utils
     wl-clipboard
+
+    # lets me set x11 primary monitor
+    xrandr
   ];
 };
 

@@ -10,7 +10,7 @@ hl.monitor({
   output = mainMonitor,
   mode = "3840x2160@239.99",
   scale = 1,
-  position = "1800x520",
+  position = "0x0",
   reserved_area = 0,
   cm = "hdr",
   bitdepth = 10,
@@ -20,12 +20,41 @@ hl.monitor({
 hl.monitor({
   output = sideMonitor,
   mode = "2560x1440@144",
-  scale = 0.8,
-  transform = 3, -- rotate ccw three times
-  position = "0x0",
+  scale = 1,
+  transform = 3, -- rotate cw three times
+  position = "-1440x-200",
   reserved_area = 2,
   cm = "srgb"
 })
+
+-- workaround using xrandr to hint proton on which monitor
+-- is the primary monitor.
+local function setPrimaryMonitor(portName)
+  hl.exec_cmd("xrandr --output '" .. portName .. "' --primary")
+end
+local function getMainMonitor()
+  local monitors = hl.get_monitors()
+  for _, monitor in ipairs(monitors) do
+    if monitor.description == mainMonitor then
+      return monitor
+    end
+  end
+  return nil
+end
+local function setPrimaryMonitorToMain()
+  local mainMonitor = getMainMonitor()
+  if mainMonitor ~= nil then
+    setPrimaryMonitor(mainMonitor.name)
+  end
+end
+
+hl.on("monitor.added", function (monitor)
+  if monitor.description == mainMonitor then
+    setPrimaryMonitor(mainMonitor.name)
+  end
+end)
+hl.on("hyprland.start", setPrimaryMonitorToMain)
+hl.on("config.reloaded", setPrimaryMonitorToMain)
 
 -- tells applications (such as hyprpaper) right off
 -- the bat that HDR is preferred

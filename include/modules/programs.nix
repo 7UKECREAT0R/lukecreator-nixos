@@ -19,6 +19,7 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     pkgs-stable.unzip
     pkgs-stable.wget
     pkgs-stable.ffmpeg
+    pkgs-stable.jq
     
     # dolphin file manager
     pkgs.kdePackages.qtsvg        # svg rendering support

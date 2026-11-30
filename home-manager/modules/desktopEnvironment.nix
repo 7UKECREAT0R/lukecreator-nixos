@@ -6,7 +6,7 @@
   # hyprland
   wayland.windowManager.hyprland = {
     enable = true;
-    systemd.enable = false; # conflicts with UWSM which we define in modules/hyprland.nix
+    systemd.enable = false; # conflicts with UWSM which we define in ../../include/modules/hyprland.nix
   };
 
   # xdg portal config
