@@ -13,6 +13,9 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
   environment.etc."xdg/menus/applications.menu".source =
     "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
+  # provides rustrover with the rust source code for IDE features
+  environment.etc."rust-src".source = pkgs.rustPlatform.rustLibSrc;
+
   environment.systemPackages = [
     pkgs.git
     pkgs.fastfetch
