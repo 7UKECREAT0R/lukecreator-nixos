@@ -14,10 +14,6 @@ in
     pkgs.webstorm
     pkgs.rust-rover
 
-    # rust tooling
-    pkgs.rustc
-    pkgs.cargo
-
     # unity hub. unity installations can't be immutable and it's fine to get LTS hotfixes.
     # see notes: https://huantian.dev/blog/unity3d-rider-nixos/
     pkgs.unityhub
