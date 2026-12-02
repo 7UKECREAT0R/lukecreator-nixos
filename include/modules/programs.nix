@@ -17,6 +17,7 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     pkgs.git
     pkgs.fastfetch
     pkgs.gcc
+    pkgs.jdk
     pkgs-stable.unzip
     pkgs-stable.wget
     pkgs-stable.ffmpeg
