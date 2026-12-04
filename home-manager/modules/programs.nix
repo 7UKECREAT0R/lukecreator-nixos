@@ -53,7 +53,6 @@
       "," = "frame-step -1";
       "." = "frame-step 1";
       HOME = "seek 0 absolute-percent";
-      END = "seek 100 absolute-percent";
     };
   };
 
@@ -76,8 +75,6 @@
         "u" = "upscaling next";
         "Left" = "prev 1";
         "Right" = "next 1";
-        "Home" = "goto 1";
-        "End" = "goto -1";
         "space" = "toggle_playing";
       };
     };
