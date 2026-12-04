@@ -46,10 +46,10 @@
       UP = "add volume 5";
       DOWN = "add volume -5";
       SPACE = "cycle pause";
-      J = "seek -10";
-      K = "cycle pause";
-      L = "seek 10";
-      M = "cycle mute";
+      j = "seek -10";
+      k = "cycle pause";
+      l = "seek 10";
+      m = "cycle mute";
       "," = "frame-step -1";
       "." = "frame-step 1";
       HOME = "seek 0 absolute-percent";
