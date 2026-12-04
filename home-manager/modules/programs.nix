@@ -25,17 +25,35 @@
   # mpv video player
   programs.mpv = {
     enable = true;
-    package = pkgs.mpv.override {
-      scripts = with pkgs.mpvScripts; [
-        autoload
-        cut
-        modernz
-      ];
-    };
+    scripts = with pkgs.mpvScripts; [
+      autoload
+      cut
+      modernz
+    ];
     config = {
       force-window = true;
       ytdl-format = "bestvideo+bestaudio";
       hwdec = "auto";
+      input-builtin-bindings = false;
+      volume-max = 150.0;
+    };
+    bindings = {
+      q = "quit";
+      ESC = "quit";
+      f = "cycle fullscreen";
+      LEFT = "playlist-prev";
+      RIGHT = "playlist-next";
+      UP = "add volume 5";
+      DOWN = "add volume -5";
+      SPACE = "cycle pause";
+      J = "seek -10";
+      K = "cycle pause";
+      L = "seek 10";
+      M = "cycle mute";
+      "," = "frame-step -1";
+      "." = "frame-step 1";
+      HOME = "seek 0 absolute-percent";
+      END = "seek 100 absolute-percent";
     };
   };
 
