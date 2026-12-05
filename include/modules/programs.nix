@@ -13,6 +13,14 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
   environment.etc."xdg/menus/applications.menu".source =
     "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
+  # looks like it should be resolved soon by the absolute madmen at nixpkgs inc.
+  # wish I could help but it's a bit (way) over my head :(
+  # https://github.com/NixOS/nixpkgs/issues/590447
+  # relevant for ../../home-manager/modules/development.nix, rider package
+  nixpkgs.config.permittedInsecurePackages = [
+    "rider-2026.2.4"
+  ];
+
   environment.systemPackages = [
     pkgs.git
     pkgs.fastfetch

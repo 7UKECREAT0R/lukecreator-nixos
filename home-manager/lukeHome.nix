@@ -3,7 +3,7 @@
   home.stateVersion = "26.05"; # don't modify
   home.username = "luke";
   home.homeDirectory = "/home/luke";
-  
+
   # imports every nix file in ./modules automagically
   imports = [
     (inputs.import-tree ./modules)
