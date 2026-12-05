@@ -10,9 +10,10 @@ hl.config({
     -- sensitivity [-1.0..1.0], with 0 being default
     sensitivity = -0.65,
     -- implements scrolling with middle-mouse button
-    scroll_button = 274,
-    scroll_button_lock = false,
-    scroll_method = "on_button_down",
+    -- 2026-12-04: I'm just going to try and unlearn middle click scroll so I can use multicursor edit properly
+    -- scroll_button = 274,
+    -- scroll_button_lock = false,
+    -- scroll_method = "on_button_down",
 
     -- addresses windows changing focus with mouse movement
     follow_mouse = 2,
