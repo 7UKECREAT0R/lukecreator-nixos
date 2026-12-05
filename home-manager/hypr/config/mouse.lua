@@ -9,19 +9,17 @@ hl.config({
     accel_profile = "flat",
     -- sensitivity [-1.0..1.0], with 0 being default
     sensitivity = -0.65,
-    -- implements scrolling with middle-mouse button
-    -- 2026-12-04: I'm just going to try and unlearn middle click scroll so I can use multicursor edit properly
-    -- scroll_button = 274,
-    -- scroll_button_lock = false,
-    -- scroll_method = "on_button_down",
-
     -- addresses windows changing focus with mouse movement
     follow_mouse = 2,
   },
   cursor = {
     enable_hyprcursor = true,
     default_monitor = "DP-4",
-  }
+  },
+  misc = {
+    -- i can't get used to middle click paste
+    middle_click_paste = false,
+  },
 })
 
 -- cursor visual size
