@@ -14,7 +14,8 @@
   # it's best to add that to ./../include/modules/programs.nix
   home.packages = [
     pkgs.libnotify
-    pkgs.discord
+    # https://github.com/NixOS/nixpkgs/issues/587050
+    pkgs-stable.discord
     pkgs.cowsay
     pkgs.kew
   ];
