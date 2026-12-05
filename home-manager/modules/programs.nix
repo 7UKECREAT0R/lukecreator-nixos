@@ -75,7 +75,6 @@
         "u" = "upscaling next";
         "Left" = "prev 1";
         "Right" = "next 1";
-        "space" = "toggle_playing";
       };
     };
   };
