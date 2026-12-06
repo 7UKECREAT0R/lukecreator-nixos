@@ -97,11 +97,9 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- global bind passthrough for special bound keys
 -- use `hyprctl clients` to view open windows and their classes
 -- use `hyprctl globalshortcuts` to view anything actively bound with xdg-portal
-
--- only works on October 2026 build or newer so it's temporarily disabled
--- hl.bind("code:193", hl.dsp.global("discord:discord-toggle-go-live-streaming")) -- F15 (FN + PrScr, screenshare in Discord)
--- hl.bind("code:194", hl.dsp.global("discord:discord-toggle-deafen"))            -- F16 (FN + N,     deafen in Discord)
--- hl.bind("code:195", hl.dsp.global("discord:discord-toggle-mute"))              -- F17 (FN + M,     mute in Discord)
+hl.bind("code:193", hl.dsp.global("discord:discord-toggle-go-live-streaming")) -- F15 (FN + PrScr, screenshare in Discord)
+hl.bind("code:194", hl.dsp.global("discord:discord-toggle-deafen"))            -- F16 (FN + N,     deafen in Discord)
+hl.bind("code:195", hl.dsp.global("discord:discord-toggle-mute"))              -- F17 (FN + M,     mute in Discord)
 
 -- firefox tab switching with ALT + up/down
 createWindowCustomShortcut("ALT + up",   "firefox", "CTRL + SHIFT", "Tab")
