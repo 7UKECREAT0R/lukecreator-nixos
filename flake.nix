@@ -1,7 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
 
     # pinned plastic scm client, because any version using glibc 2.44+ is completely broken.
     # this version uses glibc 2.42 so I'm pinning it until the issue is fixed upstream.
