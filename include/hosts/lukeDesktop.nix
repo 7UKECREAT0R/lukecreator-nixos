@@ -49,6 +49,10 @@ flake.nixosModules.homeBase = {pkgs, ...}: {
   system.stateVersion = "26.05"; # don't modify
   
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.overlays = [
+    inputs.affinity.overlays.default
+  ];
+
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
 };

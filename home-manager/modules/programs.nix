@@ -1,8 +1,13 @@
 {config, inputs, pkgs, pkgs-stable, ...}:
 {
-  
   # programs.nix
   # -  home-managed regular programs
+
+  # affinity
+  home.packages = [
+    pkgs.affinity-photo
+    pkgs.affinity-designer
+  ];
 
   # firefox, I decided to let its built in sync do its thing
   programs.firefox = {
