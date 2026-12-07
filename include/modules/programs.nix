@@ -56,6 +56,13 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
       set tabstospaces
     '';
   };
+
+  programs.gpu-screen-recorder = {
+    enable = true;
+    ui = {
+      enable = true;
+    };
+  };
 };
 
 }

@@ -11,10 +11,16 @@ hl.config({
 
 -- list commands to run on hyprland start
 local execOnce = {
+  -- enable hyprland polkit agent for authentication prompts
   "systemctl --user start hyprpolkitagent",
+  -- set cursor theme and size
   "hyprctl setcursor Bibata-Modern-Ice 22",
-  "hyprpaper",                 
-  "wl-paste --primary --watch wl-copy --primary --clear" -- disables primary selection entirely
+  -- wallpaper manager
+  "hyprpaper",
+  -- disable PRIMARY/middle click paste entirely systemwide
+  "wl-paste --primary --watch wl-copy --primary --clear",
+  -- gpu-screen-recorder ui (the nvidia shadowplay like thing)
+  "gsr-ui",
 }
 hl.on("hyprland.start", function ()
   for _, cmd in ipairs(execOnce) do
