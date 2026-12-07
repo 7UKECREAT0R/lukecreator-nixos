@@ -93,7 +93,7 @@
     source = ./../rofi;
     recursive = true;
   };
-  xdg.configFile."gpu-screen-recorder/config_ui".source = config.lib.file.mkOutOfStoreSymlink "./../gpusr/config.json";
+  xdg.configFile."gpu-screen-recorder/config_ui".source = config.lib.file.mkOutOfStoreSymlink "./../gpusr/config_ui";
 
   # wlogout for invoking shudown/restart/lock
   programs.wlogout = {
