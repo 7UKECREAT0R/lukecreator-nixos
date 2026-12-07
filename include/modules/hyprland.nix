@@ -52,9 +52,10 @@ flake.nixosModules.hyprlandEssentials = { pkgs, ... }: {
 
     # lets me set x11 primary monitor
     xrandr
+
+    # kde
+    kdePackages.kde-cli-tools
   ];
 };
 
 }
-
-
