@@ -94,6 +94,7 @@
     recursive = true;
   };
   xdg.configFile."gpu-screen-recorder/config_ui".source = ./../gpusr/config.json;
+  xdg.configFile."aseprite/user.aseprite-keys".source = ./../random-dotfiles/user.aseprite-keys;
 
   # wlogout for invoking shudown/restart/lock
   programs.wlogout = {

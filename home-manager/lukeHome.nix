@@ -17,6 +17,8 @@
     pkgs.cowsay     # for cowsay
     pkgs.kew        # for music playing
 
+    pkgs-stable.aseprite  # for pixel art, stable so I don't have to compile so often
+
     # https://github.com/NixOS/nixpkgs/issues/587050
     (pkgs-stable.discord.override {
       enableAutoscroll = true;
