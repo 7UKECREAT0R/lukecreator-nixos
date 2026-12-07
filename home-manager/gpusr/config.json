@@ -96,7 +96,7 @@
     "only_start_replay_if_power_supply_connected": false,
     "organize_into_folders": "yes",
     "record_options": {
-      "advanced_view": false,
+      "advanced_view": true,
       "audio_codec": "opus",
       "audio_track_item": [
         {
@@ -104,14 +104,14 @@
           "audio_inputs": [
             "device:default_output"
           ],
-          "name": ""
+          "name": "Desktop"
         },
         {
           "application_audio_invert": false,
           "audio_inputs": [
             "device:default_input"
           ],
-          "name": ""
+          "name": "Microphone"
         }
       ],
       "change_video_resolution": false,
@@ -174,9 +174,9 @@
     "image_height": 0,
     "image_quality": "very_high",
     "image_width": 0,
-    "name_after_captured_application": "no",
+    "name_after_captured_application": "yes",
     "name_screenshot_file_after_game": false,
-    "organize_into_folders": "no",
+    "organize_into_folders": "yes",
     "record_area_option": "focused_monitor",
     "record_cursor": true,
     "save_directory": "\/home\/luke\/Pictures",
