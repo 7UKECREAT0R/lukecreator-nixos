@@ -25,7 +25,7 @@ This uses flakes, flake-parts, and the [dendritic pattern](https://github.com/mi
 - `home-manager/` Home manager!! Woo!!
     - `lukeHome.nix` This is my home config that ties into user `luke`. Imports everything under modules as **regular** Nix modules
     - `modules/` All files recursively imported as Nix modules
-        - `desktopEnvironment.nix` Setup for the desktop environment. Hyprland, terminal, file manager, hypridle, lock screen, etc.
+        - `desktopEnvironment.nix` Setup for the desktop environment. Hyprland, terminal, file manager, hypridle, lock screen, etc. This is also where all my config files get linked with `xdg.configFile`
         - `development.nix` Home-managed development tools. I got VSCode extensions set up declaratively too!
         - `programs.nix` User specific programs
         - `qt.nix` Qt6ct theming settings that are currently off because they break everything
@@ -42,8 +42,10 @@ This uses flakes, flake-parts, and the [dendritic pattern](https://github.com/mi
             - `mouse.lua` Mouse preferences, sensitivity, window-dragging binds
             - `screenshots.lua` Specific custom ode for taking screenshots, this is where their shortcuts are bound too
             - `vars.lua` Variables shared between all files
-
-
+    - `gpusr/`
+        - `config.json` A hard copy of my gpu-screen-recorder-ui config after getting it how I like it (same as my shadowplay on Windows)
+    - `random-dotfiles/`
+        - `...` Random dotfiles that I don't think deserve their own folders
 
 
 ### Inputs
