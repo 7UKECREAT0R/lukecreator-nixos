@@ -13,7 +13,8 @@ hl.config({
 local execOnce = {
   "systemctl --user start hyprpolkitagent",
   "hyprctl setcursor Bibata-Modern-Ice 22",
-  "hyprpaper"
+  "hyprpaper",                 
+  "wl-paste --primary --watch wl-copy --primary --clear" -- disables primary selection entirely
 }
 hl.on("hyprland.start", function ()
   for _, cmd in ipairs(execOnce) do

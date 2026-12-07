@@ -13,11 +13,14 @@
   # systemwide packages/dependencies (e.g., stuff that hyprland shortcuts can use),
   # it's best to add that to ./../include/modules/programs.nix
   home.packages = [
-    pkgs.libnotify
+    pkgs.libnotify  # for notify-send
+    pkgs.cowsay     # for cowsay
+    pkgs.kew        # for music playing
+
     # https://github.com/NixOS/nixpkgs/issues/587050
-    pkgs-stable.discord
-    pkgs.cowsay
-    pkgs.kew
+    (pkgs-stable.discord.override {
+      enableAutoscroll = true;
+    })
   ];
   
   programs.home-manager.enable = true;

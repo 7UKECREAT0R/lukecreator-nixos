@@ -17,8 +17,8 @@ hl.config({
     default_monitor = "DP-4",
   },
   misc = {
-    -- i can't get used to middle click paste
-    middle_click_paste = false,
+    -- required for the script in lukeHome.nix to function that clears PRIMARY
+    middle_click_paste = true,
   },
 })
 
