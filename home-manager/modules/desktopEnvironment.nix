@@ -56,7 +56,7 @@
 
   xdg.configFile."kdeglobals".text = ''
     [General]
-    TerminaffalApplication=kitty
+    TerminalApplication=kitty
     TerminalService=kitty.desktop
   '';
   
