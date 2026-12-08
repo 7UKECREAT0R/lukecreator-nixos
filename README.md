@@ -31,8 +31,6 @@ This uses flakes, flake-parts, and the [dendritic pattern](https://github.com/mi
         - `qt.nix` Qt6ct theming settings that are currently off because they break everything
     - `rofi/`
         - `config.rasi` Rofi configuration which is an app launcher/item picker (dmenu)
-    - `dunst/`
-        - `dunstrc` Dunst config (for notification display)
     - `hypr/` Hyprland config with lua
         - `hyprland.lua` Root config file, this is symlinked with home-manager
         - `config/` Other hyprland config files. This directory is also symlinked with home-manager, but nothing else in `hypr/`.

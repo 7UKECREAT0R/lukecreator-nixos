@@ -124,8 +124,6 @@
     source = ./../hypr/config;
     recursive = true;
   };
-  # ...and dunst config file...
-  xdg.configFile."dunst/dunstrc".source = ./../dunst/dunstrc;
   # ...and rofi everything...
   xdg.configFile."rofi" = {
     source = ./../rofi;
@@ -133,6 +131,8 @@
   };
   xdg.configFile."gpu-screen-recorder/config_ui".source = ./../gpusr/config.json;
   xdg.configFile."aseprite/user.aseprite-keys".source = ./../random-dotfiles/user.aseprite-keys;
+  xdg.configFile."dunst/dunstrc".source = ./../random-dotfiles/dunstrc;
+  xdg.configFile."cliphist/config".source = ./../random-dotfiles/cliphist;
 
   # wlogout for invoking shudown/restart/lock
   programs.wlogout = {
