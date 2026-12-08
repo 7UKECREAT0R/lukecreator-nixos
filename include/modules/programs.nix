@@ -30,6 +30,7 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     pkgs-stable.wget
     pkgs-stable.ffmpeg
     pkgs-stable.jq
+    pkgs-stable.iotop
 
     # rust tooling
     pkgs.rustup
