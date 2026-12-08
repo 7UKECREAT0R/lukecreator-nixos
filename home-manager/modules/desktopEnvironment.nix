@@ -8,19 +8,57 @@
     enable = true;
     systemd.enable = false; # conflicts with UWSM which we define in ../../include/modules/hyprland.nix
   };
-
-  # xdg portal config
-  xdg.portal = {
-    enable = true;
-    xdgOpenUsePortal = true;
-    extraPortals = with pkgs; [
-      kdePackages.xdg-desktop-portal-kde
-    ];
-    config.hyprland = {
-      default = [ "hyprland" ];
-      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+ 
+  # xdg config (portal and mime)
+  xdg = {
+    portal = {
+      enable = true;
+      xdgOpenUsePortal = true;
+      extraPortals = with pkgs; [
+        kdePackages.xdg-desktop-portal-kde
+      ];
+      config.hyprland = {
+        default = [ "hyprland" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+      };
+    };
+    mimeApps = {
+      enable = true;
+      # use `xdg-mime query filetype <file>` to get the mime type of a file
+      # to get available applications:
+      # - global: `ls /run/current-system/sw/share/applications`
+      # - user/home-manager: `ls /etc/profiles/per-user/$(id -n -u)/share/applications`
+      defaultApplications = {
+        "text/html" = "firefox.desktop";
+        "inode/directory" = "org.kde.dolphin.desktop";
+        "image/*" = "imv-dir.desktop";
+        "video/*" = "mpv.desktop";
+        "audio/*" = "mpv.desktop";
+        "text/markdown" = "md.obsidian.Obsidian.desktop";
+        "text/plain" = "nano.desktop"; # custom defined in desktopEntries below
+      };
+    };
+    # a collection of custom desktop entries to be made! cool stuff!
+    desktopEntries = {
+      nano = {
+        name = "GNU Nano";
+        genericName = "Text Editor";
+        comment = "Super-simple text editor for the command line";
+        exec = "nano %F";
+        icon = "kitty";
+        terminal = true;
+        type = "Application";
+        categories = [ "System" ];
+        mimeType = [ "text/plain" ];
+      };
     };
   };
+
+  xdg.configFile."kdeglobals".text = ''
+    [General]
+    TerminaffalApplication=kitty
+    TerminalService=kitty.desktop
+  '';
   
   # mouse cursor
   home.pointerCursor = {
