@@ -28,7 +28,7 @@ This uses flakes, flake-parts, and the [dendritic pattern](https://github.com/mi
         - `desktopEnvironment.nix` Setup for the desktop environment. Hyprland, terminal, file manager, hypridle, lock screen, etc. This is also where all my config files get linked with `xdg.configFile`
         - `development.nix` Home-managed development tools. I got VSCode extensions set up declaratively too!
         - `programs.nix` User specific programs
-        - `qt.nix` Qt6ct theming settings that are currently off because they break everything
+        - `yt-dlp.nix` yt-dlp setup with a custom shell script that lets me put a URL in and it'll automatically use FFmpeg to convert it so it's davinci-resolve-studio friendly
     - `rofi/`
         - `config.rasi` Rofi configuration which is an app launcher/item picker (dmenu)
     - `hypr/` Hyprland config with lua
