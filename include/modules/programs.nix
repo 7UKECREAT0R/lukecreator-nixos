@@ -32,9 +32,6 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     pkgs-stable.jq
     pkgs-stable.iotop
 
-    # youtube downloader
-    pkgs.yt-dlp
-
     # rust tooling
     pkgs.rustup
 
