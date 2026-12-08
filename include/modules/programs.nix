@@ -42,6 +42,13 @@ flake.nixosModules.lukesPrograms = { pkgs, pkgs-stable, ... }: {
     # screenshot tools
     pkgs-stable.grim
     pkgs-stable.slurp
+
+    # affinity for image editing/vector graphics
+    pkgs.affinity-photo
+    pkgs.affinity-designer
+
+    # davinci resolve and fusion for video editing and visual effects
+    pkgs.davinci-resolve-studio
   ];
   
   # system-wide nano configuration in accordance
